@@ -17,16 +17,24 @@ TYPES = {'.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html; char
 
 def check(browser, lang):
     suffix = '.zh-CN.md' if lang == 'zh' else '.md'
-    guide = PROJECT + ('/blob/main/README.zh-CN.md' if lang == 'zh' else '')
-    text = (ROOT / ('README' + suffix)).read_text(encoding='utf-8')
+    readme = ROOT / ('docs/README.zh-CN.md' if lang == 'zh' else 'README.md')
+    guide = PROJECT + ('/blob/main/docs/README.zh-CN.md' if lang == 'zh' else '')
+    prefix = '../' if lang == 'zh' else ''
+    text = readme.read_text(encoding='utf-8')
+    alternate = '../README.md' if lang == 'zh' else 'docs/README.zh-CN.md'
+    assert f']({alternate})' in text and (readme.parent / alternate).is_file()
+    gallery = re.findall(r'(?:src="|\]\()((?:\.\./)?media/gallery/[\w-]+\.jpg)', text)
+    assert len(set(gallery)) == 7
+    for image in gallery:
+        assert image.endswith(f'-{lang}.jpg') and (readme.parent / image).is_file()
     door, badge = re.findall(r'```html\n(.*?)\n```', text, re.S)
     home = SITE + '#' + lang + '/hall'
     assert home in text and home in badge
     index = home + '/index/table'
     assert '(' + index + ')' in text
     for asset in (f'media/index-{lang}.png', f'media/tour-{lang}.mp4', 'skills/connect-worlds/SKILL' + suffix):
-        assert f'({asset})' in text and (ROOT / asset).is_file()
-    assert (f'src="media/tour-{lang}.mp4"' in text
+        assert f'({prefix}{asset})' in text and (readme.parent / prefix / asset).is_file()
+    assert (f'src="{prefix}media/tour-{lang}.mp4"' in text
             or re.search(r'^https://github[.]com/user-attachments/assets/[a-f0-9-]+$', text, re.M))
     assert (ROOT / 'CNAME').read_text().strip() == urlsplit(SITE).hostname
     assert 'name="prompt-' + lang + '"' in text
@@ -74,18 +82,37 @@ def check(browser, lang):
         assert page.evaluate('document.referrer') == ''
         assert (SITE, None) in requests and (SITE + 'worlds/insignia.svg', None) in requests
         get('#infoBtn').tap()
-        wechat = SITE + 'wechat/' + ('#zh' if lang == 'zh' else '')
+        fragment = '#zh' if lang == 'zh' else ''
+        hub = SITE + 'community/'
+        discord = hub + 'discord/' + fragment
+        wechat = hub + 'wechat/' + fragment
+        for url in [hub + fragment, discord, wechat]:
+            assert '(' + url + ')' in text, url
+        policy = 'SECURITY' + suffix
+        assert '(' + policy + '#unsafe-link)' in text
+        assert 'name="unsafe-link"' in (readme.parent / policy).read_text(encoding='utf-8')
+        assert (ROOT / '.github/ISSUE_TEMPLATE' / ('broken-link' + suffix)).is_file()
         if lang == 'zh':
-            assert '(' + wechat + ')' in text
+            assert 'src="../wechat/group.png"' in text
         else:
             assert 'wechat/group.png' not in text
         assert get('#guide > p > a').evaluate_all('links=>links.map(a=>a.href)') == [
-            guide, wechat]
+            guide, discord, wechat]
         group = ctx.new_page()
-        group.goto(wechat)
+        group.on('pageerror', lambda e: errors.append(str(e)))
+        group.goto(hub + fragment)
         expect(group.locator('html')).to_have_attribute('lang', lang)
-        expect(group.locator('.back')).to_have_attribute('href', '../#' + lang + '/hall')
-        expect(group.locator('footer a')).to_have_attribute('href', re.compile(r'^https://discord[.]gg/'))
+        assert group.locator('.channels a').evaluate_all('links=>links.map(a=>a.href)') == [discord, wechat]
+        # Test the fixed invite without contacting Discord or joining the server.
+        invite = 'https://discord.gg/2ezjhNq8ZA'
+        group.route(invite, lambda route: route.fulfill(content_type='text/html', body='Invite'))
+        group.locator('.channels a').first.tap()
+        group.wait_for_url(invite)
+        group.goto(SITE + 'wechat/' + fragment)
+        group.wait_for_url(wechat)
+        expect(group.locator('html')).to_have_attribute('lang', lang)
+        assert group.locator('.back').evaluate('a=>a.href') == home
+        assert group.locator('footer a').evaluate('a=>a.href') == discord
         expect(group.locator('#report a')).to_have_attribute('href', PROJECT + '/issues/new?template=wechat' + suffix)
         assert (ROOT / '.github/ISSUE_TEMPLATE' / ('wechat' + suffix)).is_file()
         if group.locator('#invitation').is_visible():
@@ -94,6 +121,9 @@ def check(browser, lang):
                 assert group.locator('time').text_content() in text
         else:
             assert group.locator('#expired').is_visible() or group.locator('#waiting').is_visible()
+        group.locator('.back').tap()
+        group.wait_for_url(SITE + 'worlds/index.html#' + lang + '/hall')
+        expect(group.locator('.cabin')).to_be_visible()
         group.close()
         get('.bringHome summary').tap()
         expect(get('#badgeCode')).to_have_value(badge)
@@ -141,6 +171,6 @@ if __name__ == '__main__':
             try:
                 for language in ['zh', 'en']:
                     check(browser, language)
-                    print(engine, language, 'PASS README, simulated Pages path, icon, clipboard fallback, cabin')
+                    print(engine, language, 'PASS README, community, legacy WeChat, simulated Pages path, icon, clipboard fallback, cabin')
             finally:
                 browser.close()

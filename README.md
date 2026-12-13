@@ -1,4 +1,4 @@
-**English** / [中文版](README.zh-CN.md)
+**English** / [中文版](docs/README.zh-CN.md)
 
 <a name="en"></a>
 
@@ -73,10 +73,14 @@ You choose where it leads. A return link is optional. To give visitors a way bac
 
 Search by title, keyword, ID, domain or X handle. Filter by theme, save worlds for later or [get the full CSV catalog](catalog/worlds.csv). On independent sites, use **Back** to return, or choose **New tab** before you leave.
 
+> **Stay safe.** External sites can change and may contain phishing pages or malware. If something looks suspicious, close the page. Do not download files or enter personal information. [Report a suspicious link privately](SECURITY.md#unsafe-link) · [Report a broken link](https://github.com/cocofoxfox/Star-Library/issues/new?template=broken-link.md)
+
 ## Community
 
-Join [Discord](https://discord.gg/2ezjhNq8ZA) for conversation in `#general` or `#中文交流` (Chinese). Share your work in `#share-your-world` and discover and recommend other worlds in `#discover-worlds`.
+[Discord](https://thestarlibrary.com/community/discord/) · [WeChat](https://thestarlibrary.com/community/wechat/) · [Community hub](https://thestarlibrary.com/community/)
+
+On Discord, chat in `#general` or `#中文交流` (Chinese). Share your work in `#share-your-world` and discover and recommend other worlds in `#discover-worlds`.
 
 [Suggest a world](https://github.com/cocofoxfox/Star-Library/issues/new?template=suggest-world.md) · [Run locally](worlds/README.md#local) · [Update the catalog](catalog/README.md#en) · [Report a problem](SECURITY.md#en)
 
-We curate links to worlds. Their creators retain ownership. Covers are AI illustrations. See [project and creator rights](RIGHTS.md#en).
+We curate links to worlds. Their creators retain ownership. Covers are AI illustrations. See [project and creator rights](docs/RIGHTS.md#en).

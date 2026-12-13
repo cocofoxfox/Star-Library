@@ -4,7 +4,7 @@
 
 # 一本书，两个世界
 
-这里演示一条普通链接如何连接两个作品。要看百卷版，请打开[星夜图书馆](../worlds/README.zh-CN.md)。在主厅点雪山书，再点极光小屋左上角的图标回馆。[把同一枚图标放进你的世界](../README.zh-CN.md#icon-zh)。
+这里演示一条普通链接如何连接两个作品。要看百卷版，请打开[星夜图书馆](../worlds/README.zh-CN.md)。在主厅点雪山书，再点极光小屋左上角的图标回馆。[把同一枚图标放进你的世界](../docs/README.zh-CN.md#icon-zh)。
 
 把整个示例放在本机。用浏览器打开 [library/index.html](library/index.html#zh)，点书上的雪山。到达小屋后，点灯笼旁的木门，或者用浏览器后退。藏书室左上角的“连接原理”会显示当前链接。
 
@@ -30,10 +30,10 @@ window.location.assign("https://example.org/world/");
 
 ## 两个作者各自托管时
 
-1. 每位作者单独托管自己的文件夹。两边无需共用服务器或安装依赖。若要保留动画菜单，每个站点都放一份同级的 `transitions/` 文件夹。只需普通链接时，删去页面中引用该文件夹的标签即可。单独托管小屋时，在 `id="libraryHome"` 处填入[回馆代码](../README.zh-CN.md#icon-zh)里的 `href` 和 `src`。也可以移除这枚图标。
+1. 每位作者单独托管自己的文件夹。两边无需共用服务器或安装依赖。若要保留动画菜单，每个站点都放一份同级的 `transitions/` 文件夹。只需普通链接时，删去页面中引用该文件夹的标签即可。单独托管小屋时，在 `id="libraryHome"` 处填入[回馆代码](../docs/README.zh-CN.md#icon-zh)里的 `href` 和 `src`。也可以移除这枚图标。
 2. 在 [藏书室](library/index.html#zh) 找到 `id="passage"`，把 `href="../cabin/index.html"` 换成小屋的完整网址。同步更新链接里的目标名称和 `<small>` 内的域名，方便关闭脚本的访客查看。只使用作者选定的固定地址。
 3. 对方可以自己决定是否放回链。要改小屋的入口，在 [小屋](cabin/index.html#zh) 改 `href="../library/index.html"` 和对应文字即可。两页的语言切换只给这对本地示例加 `#en` 或 `#zh`。其他作品的查询参数和定位片段保持原样。
-4. 如果链接失效或出现异常，按[报告说明](../SECURITY.zh-CN.md#zh)处理。
+4. 如果链接失效或出现异常，按[报告说明](../docs/SECURITY.zh-CN.md#zh)处理。
 
 ## 验证跨站连接
 

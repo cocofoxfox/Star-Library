@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-bilingual>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#100f15">
+<meta name="description" content="Find the current WeChat group invitation for Star Library.">
+<link rel="canonical" href="https://thestarlibrary.com/community/wechat/">
+<link rel="icon" href="../../worlds/insignia.svg">
+<title>WeChat · Star Library</title>
+<link rel="stylesheet" href="../community.css">
+</head>
+<body>
+<main>
+<div class="hall" aria-hidden="true"></div>
+<section>
+<header>
+  <a class="brand" href="../../#en/hall"><img src="../../worlds/insignia.svg" width="40" height="40" alt="">
+    <span lang="en">Star Library</span><span lang="zh">星夜图书馆</span>
+  </a>
+  <nav aria-label="Language"><a href="#en" hreflang="en">English</a> / <a href="#zh" hreflang="zh">中文</a></nav>
+</header>
+<article>
+  <div class="label">LINK OUR WORLDS</div>
+  <h1><span lang="en">WeChat group</span><span lang="zh">微信交流群</span></h1>
+  <div id="status" aria-live="polite">
+    <p id="waiting">
+      <span lang="en">The group invitation is not available yet. Save this page for the next QR code.</span>
+      <span lang="zh">群二维码暂未开放。可以先收藏这个页面，最新群码会发布在这里。</span>
+    </p>
+    <p id="expired" hidden>
+      <span lang="en">The previous code is no longer shown. Check back for the next invitation.</span>
+      <span lang="zh">旧群码已下架，新群码会更新在这里。</span>
+    </p>
+    <p id="unavailable" hidden>
+      <span lang="en">The QR code could not load. Refresh this page or join us on Discord.</span>
+      <span lang="zh">群码加载失败，请刷新页面，或先来 Discord 交流。</span>
+    </p>
+    <figure id="invitation" hidden>
+      <p><span lang="en">Scan with WeChat or save the code and open it in WeChat.</span><span lang="zh">用微信扫码入群，也可以保存图片后在微信里识别。</span></p>
+      <img id="code" alt="WeChat group QR code">
+      <figcaption><span lang="en">WeChat expiry date </span><span lang="zh">微信标注的到期日 </span><time></time></figcaption>
+    </figure>
+  </div>
+  <p id="report" hidden><a href="https://github.com/cocofoxfox/Star-Library/issues/new?template=wechat.md" rel="noopener noreferrer" target="_blank">
+    <span lang="en">Code not working? Request a new one on GitHub ↗</span><span lang="zh">群码失效？在 GitHub 提醒更新 ↗</span>
+  </a></p>
+  <a class="back" href="../../#en/hall"><span lang="en">Enter the library</span><span lang="zh">进入图书馆</span>　→</a>
+</article>
+<footer><a href="../discord/" rel="noreferrer noopener" target="_blank">
+  <span lang="en">Join the conversation on Discord ↗</span><span lang="zh">加入 Discord，找到「中文交流」 ↗</span>
+</a></footer>
+</section>
+</main>
+<script>
+'use strict';
+// Use the date printed by WeChat. Hide the image from local midnight on that date.
+// Leave blank to keep the group invitation closed. Only use a group code intended for public sharing.
+const expiresAt = '2026-12-20T00:00:00-05:00';
+const end = /(?:Z|[+-]\d\d:\d\d)$/.test(expiresAt) ? Date.parse(expiresAt) : NaN;
+const code = document.querySelector('#code');
+const time = document.querySelector('time');
+let loaded = false;
+let failed = false;
+let timer;
+
+function render() {
+  clearTimeout(timer);
+  const left = end - Date.now();
+  let state = 'waiting';
+  if (Number.isFinite(end)) {
+    if (left <= 0) {
+      state = 'expired';
+      code.removeAttribute('src');
+    } else {
+      state = failed ? 'unavailable' : loaded ? 'invitation' : 'waiting';
+      timer = setTimeout(render, Math.min(left, 2147483647));
+    }
+  }
+  document.querySelector('#report').hidden = state === 'waiting';
+  for (const item of document.querySelector('#status').children) item.hidden = item.id !== state;
+}
+function language() {
+  const zh = location.hash === '#zh';
+  const lang = zh ? 'zh' : 'en';
+  document.documentElement.lang = lang;
+  document.title = zh ? '微信交流群 · 星夜图书馆' : 'WeChat · Star Library';
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hreflang === lang) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+  for (const link of document.querySelectorAll('.brand,.back')) link.href = '../../#' + lang + '/hall';
+  document.querySelector('#report a').href = 'https://github.com/cocofoxfox/Star-Library/issues/new?template=' +
+    (zh ? 'wechat.zh-CN.md' : 'wechat.md');
+  document.querySelector('footer a').href = '../discord/' + (zh ? '#zh' : '');
+  code.alt = zh ? '星夜图书馆微信群二维码' : 'Star Library WeChat group QR code';
+  if (Number.isFinite(end)) {
+    time.dateTime = expiresAt.slice(0,10);
+    time.textContent = time.dateTime;
+  }
+  render();
+}
+window.addEventListener('hashchange', language);
+window.addEventListener('pageshow', render);
+document.addEventListener('visibilitychange', render);
+language();
+if (end > Date.now()) {
+  code.onload = () => { loaded = true; render(); };
+  code.onerror = () => { failed = true; render(); };
+  code.src = '../../wechat/group.png?v=' + encodeURIComponent(expiresAt);
+}
+</script>
+</body>
+</html>

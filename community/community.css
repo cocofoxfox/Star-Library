@@ -1,0 +1,41 @@
+*{box-sizing:border-box}
+[hidden],html[lang=en] [lang=zh],html[lang=zh] [lang=en]{display:none}
+body{margin:0;color:#f8eddb;background:#100f15;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh;min-height:100svh}
+.hall{background:linear-gradient(90deg,transparent 72%,#100f15 100%),url(../worlds/art/hall.webp) 36% 50% /cover}
+section{display:flex;flex-direction:column;max-width:650px;width:100%;padding:28px clamp(24px,5vw,84px) 38px;justify-self:center}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+a{color:#ecc790;text-underline-offset:5px}
+a:hover{color:white}
+a:focus-visible{outline:2px solid #ffc977;outline-offset:4px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:20px Georgia,"Songti SC",serif}
+nav{white-space:nowrap;color:#746351}
+nav a{display:inline-block;padding:10px 3px;text-decoration:none;font-size:15px}
+nav a[aria-current]{color:#fff6e1;text-decoration:underline;text-decoration-color:#dcae72}
+article{margin:auto 0;padding:54px 0 32px}
+.label{display:flex;align-items:center;gap:12px;color:#dcb37a;letter-spacing:.19em;font-size:12px}
+.label:before{content:"";width:34px;height:1px;background:#a2784e}
+h1{font:normal clamp(36px,4.1vw,68px)/1.15 Georgia,"Songti SC","SimSun",serif;margin:20px 0 24px;text-wrap:balance}
+p{margin:0 0 20px;color:#cec4bd;max-width:38ch}
+figure{margin:0 0 24px}
+#code{display:block;width:min(100%,285px);height:auto;border-radius:8px}
+figcaption{font-size:14px;color:#ebcc9a;margin-top:8px}
+.back{display:inline-block;margin-top:12px;background:#efce99;color:#22180f;padding:12px 23px;border-radius:6px;text-decoration:none;font-weight:600}
+.back:hover{background:#ffe1ac;color:#130c09}
+footer{border-top:1px solid #433832;padding-top:20px;font-size:15px}
+@media(max-width:800px){
+ main{display:flex;flex-direction:column}
+ .hall{height:clamp(140px,31svh,320px);background:linear-gradient(transparent 55%,#100f15),url(../worlds/art/hall.webp) center 62% /cover}
+ section{align-self:center;flex:1;padding:0 24px 24px}
+ article{padding:30px 0}
+ h1{margin:16px 0}
+ .brand{font-size:18px}
+}
+@media(max-width:365px){section{padding-inline:15px}.brand{gap:6px}.brand img{width:30px;height:30px}}
+
+.channels{display:grid;gap:14px;margin:26px 0}
+.channels a{display:block;padding:19px 22px;border:1px solid #69523d;border-radius:10px;text-decoration:none;background:#1b181d}
+.channels a:hover{background:#292126;border-color:#efce99}
+.channels strong{display:block;font:24px Georgia,"Songti SC",serif}
+.channels small{display:block;font-size:15px;line-height:1.6;margin-top:5px;color:#e6d8c9}
+@media(max-width:365px){.channels a{padding:15px}}

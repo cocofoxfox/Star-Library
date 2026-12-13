@@ -793,7 +793,7 @@ function returnLink(){
     '<p>'+tr('在你的世界里，挑一扇门，连到你喜欢的作品。也欢迎你在菜单或场景里放上这枚图标，让访客随时回到主厅。','Give a door in your world a link to a world you love. You can also put this icon in your scene or menu so visitors can always reach the hall.')+'</p>'+
     '<p>'+tr('把这段 HTML 放在你想显示图标的地方。也可以下载图标，给它加上代码里的链接。','Paste this HTML where you want the icon. Or download the icon and link it to the same address.')+'</p>'+
     (local?'<p class="draftNote">'+tr('本机预览。图标链接到 thestarlibrary.com，分享前请先确认网站可以访问。','Local preview. The icon links to thestarlibrary.com. Check that the site is live before sharing.')+'</p>':
-      '<p><a href="'+project+tr('/blob/main/README.zh-CN.md#prompt-zh','#prompt-en')+'" target="_blank" rel="noopener noreferrer">'+tr('在 GitHub 复制开门提示词','Get the prompt on GitHub')+'</a> · '+
+      '<p><a href="'+project+tr('/blob/main/docs/README.zh-CN.md#prompt-zh','#prompt-en')+'" target="_blank" rel="noopener noreferrer">'+tr('在 GitHub 复制开门提示词','Get the prompt on GitHub')+'</a> · '+
       '<a href="'+project+'/issues/new?template=suggest-world'+tr('.zh-CN','')+'.md" target="_blank" rel="noopener noreferrer">'+tr('推荐一个世界','Suggest a world')+'</a></p>')+
     '<textarea id="badgeCode" readonly spellcheck="false" aria-label="'+title+' · HTML"></textarea>'+
     '<div class="line"><button id="copyHome">'+tr('复制 HTML','Copy HTML')+'</button>'+
@@ -837,15 +837,21 @@ function about(){
    '<p><b>External works</b>　We made the illustrations. Independent sites and creators retain their rights. A link does not imply a partnership or safety guarantee. Content, privacy terms and availability can change. X posts can come from other people. Check the domain. Leave suspicious sites without installing software or sharing sensitive information. Shelf 08 includes war and horror.</p>'+
    '<p>Some sites require a computer or WebGPU. They may play audio. Give the maintainers the book number to request a correction or removal. Report security concerns privately.</p>');
   const codeLink=document.createElement('a');
-  codeLink.href=project+tr('/blob/main/README.zh-CN.md','');
+  codeLink.href=project+tr('/blob/main/docs/README.zh-CN.md','');
   codeLink.target='_blank';
   codeLink.rel='noopener noreferrer';
   codeLink.textContent=tr('在 GitHub 查看源码','View source on GitHub');
   const credit=document.createElement('p');
-  const wechat=codeLink.cloneNode(false);
-  wechat.href=libraryHome+'wechat/'+tr('#zh','');
-  wechat.textContent=tr('微信交流群','WeChat group');
-  credit.append(codeLink,' · ',wechat);
+  credit.append(codeLink);
+  // A standalone copy has no sibling community directory.
+  const base=location.protocol!=='file:' && /\/worlds\/(?:index\.html)?$/.test(location.pathname)
+    ? '../community/' : libraryHome+'community/';
+  for (const [path,label] of [['discord','Discord'],['wechat',tr('微信交流群','WeChat group')]]) {
+    const link=codeLink.cloneNode(false);
+    link.href=base+path+'/'+tr('#zh','');
+    link.textContent=label;
+    credit.append(' · ',link);
+  }
   $('guide').append(credit);
   $('guide').firstElementChild.after(returnLink());
   $('about').hidden=false;keepFocus();

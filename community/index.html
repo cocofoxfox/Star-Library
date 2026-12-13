@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-bilingual>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#100f15">
+<meta name="description" content="Meet other creators and share worlds on Discord or WeChat.">
+<link rel="canonical" href="https://thestarlibrary.com/community/">
+<link rel="icon" href="../worlds/insignia.svg">
+<title>Community · Star Library</title>
+<link rel="stylesheet" href="community.css">
+</head>
+<body>
+<main>
+<div class="hall" aria-hidden="true"></div>
+<section>
+<header>
+  <a class="brand" href="../#en/hall"><img src="../worlds/insignia.svg" width="40" height="40" alt="">
+    <span lang="en">Star Library</span><span lang="zh">星夜图书馆</span>
+  </a>
+  <nav aria-label="Language"><a href="#en" hreflang="en">English</a> / <a href="#zh" hreflang="zh">中文</a></nav>
+</header>
+<article>
+  <div class="label">LINK OUR WORLDS</div>
+  <h1><span lang="en">Community</span><span lang="zh">社区</span></h1>
+  <p><span lang="en">Share a world you built or a place you found in the library.</span><span lang="zh">分享你创造的世界，或聊聊你在馆里发现的好去处。</span></p>
+  <div class="channels">
+    <a href="discord/">
+      <strong>Discord ↗</strong>
+      <small lang="en">Chat in #general or #中文交流. Share your work in #share-your-world.</small>
+      <small lang="zh">来 #general 聊聊，或到 #中文交流 用中文讨论。在 #share-your-world 分享作品。</small>
+    </a>
+    <a href="wechat/">
+      <strong><span lang="en">WeChat</span><span lang="zh">微信交流群</span> →</strong>
+      <small lang="en">Scan the group QR code to join the conversation in Chinese.</small>
+      <small lang="zh">查看最新群二维码和有效期，扫码加入中文讨论。</small>
+    </a>
+  </div>
+</article>
+<footer><a class="back-home" href="../#en/hall">← <span lang="en">Return to the library</span><span lang="zh">回到图书馆</span></a></footer>
+</section>
+</main>
+<script>
+function language() {
+  const zh = location.hash === '#zh';
+  const lang = zh ? 'zh' : 'en';
+  document.documentElement.lang = lang;
+  document.title = zh ? '社区 · 星夜图书馆' : 'Community · Star Library';
+  for (const link of document.querySelectorAll('nav a')) {
+    if (link.hreflang === lang) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  }
+  for (const link of document.querySelectorAll('.brand,.back-home')) link.href = '../#' + lang + '/hall';
+  for (const link of document.querySelectorAll('.channels a')) link.hash = zh ? 'zh' : '';
+}
+window.addEventListener('hashchange', language);
+language();
+</script>
+</body>
+</html>
