@@ -1,0 +1,88 @@
+<!doctype html>
+<html data-bilingual lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07182e">
+  <meta name="referrer" content="no-referrer">
+  <title>Aurora Cabin · 极光小屋</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="cabin.css">
+  <link rel="stylesheet" href="../transitions/picker.css">
+  <noscript><style>nav { display:none }</style></noscript>
+</head>
+<body>
+  <canvas aria-hidden="true"></canvas>
+  <header>
+    <!-- A fixed home link also works for visitors who arrived from somewhere else. -->
+    <a id="libraryHome" href="../../worlds/index.html" referrerpolicy="no-referrer">
+      <img src="../../worlds/insignia.svg" alt="" width="48" height="48">
+      <span lang="zh">回到星夜图书馆</span><span lang="en">Return to Star Library</span>
+    </a>
+    <button type="button" id="weather" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3M2.5 6.5l19 11M3 10l4-1-1-4m12 14-1-4 4-1M2.5 17.5l19-11M3 14l4 1-1 4M18 5l-1 4 4 1"/>
+      </svg>
+      <span lang="zh">停雪</span><span lang="en">Stop snow</span>
+    </button>
+    <nav aria-label="Language / 语言">
+      <button type="button" lang="en" aria-pressed="true">English</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" lang="zh" aria-pressed="false">中文</button>
+    </nav>
+  </header>
+  <main>
+    <div>
+      <h1><span lang="zh">极光小屋</span><span lang="en">Aurora Cabin</span></h1>
+      <p lang="zh">推开灯笼旁的木门，或点左上角的图标回馆。</p>
+      <p lang="en">Open the door by the lantern, or select the icon at the top left to return to Star Library.</p>
+    </div>
+    <!-- A second independent choice by this author. A return link is optional. -->
+    <a href="../library/index.html" referrerpolicy="no-referrer" data-crossing="lantern">
+      <span class="door" aria-hidden="true"><i data-origin></i></span>
+      <span>
+        <span lang="zh">走进藏书室</span><span lang="en">Enter the library</span>
+        <small>library/index.html</small>
+      </span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+    </a>
+  </main>
+  <script>
+    const home = document.querySelector('main a');
+    const badge = document.getElementById('libraryHome');
+    const hall = badge?.getAttribute('href').split('#')[0] || '../../worlds/index.html';
+    // Optional return to the extended library. The parameter selects a fixed local path.
+    const starLibrary = new URLSearchParams(location.search).get('library') === 'star';
+    const initial = starLibrary ? hall : home.getAttribute('href');
+    if (starLibrary) {
+      home.querySelector('[lang=zh]').textContent = '回到星夜图书馆';
+      home.querySelector('[lang=en]').textContent = 'Return to Star Library';
+    }
+    const languages = document.querySelectorAll('nav button');
+    function setLanguage(code) {
+      document.documentElement.lang = code === 'en' ? 'en' : 'zh-CN';
+      if (badge) {
+        badge.href = hall + '#' + code + '/hall';
+        badge.title = code === 'en' ? 'Return to Star Library' : '回到星夜图书馆';
+      }
+      for (const b of languages) b.setAttribute('aria-pressed', code === b.lang);
+      if (starLibrary || initial === '../library/index.html' || /^http:\/\/127\.0\.0\.1:\d+\/$/.test(initial)) {
+        home.setAttribute('href', initial + '#' + code);
+      }
+      if (home.host) home.querySelector('small').textContent = home.host;
+      if (starLibrary && !home.host) home.querySelector('small').textContent = 'worlds/index.html';
+    }
+    setLanguage(location.hash === '#zh' ? 'zh' : 'en');
+    for (const b of languages) b.onclick = () => {
+      setLanguage(b.lang);
+      try { history.replaceState(null, '', '#' + b.lang); } catch {}
+    };
+  </script>
+  <script src="snow.js"></script>
+  <script src="../transitions/crossing.js"></script>
+  <script src="../transitions/frost.js"></script>
+  <script src="../transitions/lantern.js"></script>
+  <script src="../transitions/orbit.js"></script>
+  <script src="../transitions/picker.js"></script>
+</body>
+</html>

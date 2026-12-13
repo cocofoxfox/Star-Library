@@ -1,0 +1,23 @@
+# Local settings and credentials
+.env
+.env.*
+.venv/
+.vscode/
+.idea/
+*.pem
+*.p12
+*.pfx
+*.key
+*.local
+
+# Browser runs and generated files
+__pycache__/
+*.py[cod]
+*.log
+*.har
+*.zip
+Star-Library*.html
+test-results/
+playwright-report/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,106 @@
+<!doctype html>
+<html data-bilingual lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#100b11">
+  <title>The Star Library · 星夜藏书室</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="library.css">
+  <link rel="stylesheet" href="../transitions/picker.css">
+  <noscript><style>nav, #snippet { display:none }</style></noscript>
+</head>
+<body>
+  <img class="room" alt="" src="library.webp" fetchpriority="high">
+  <div id="dust" aria-hidden="true"></div>
+
+  <header>
+    <details id="note">
+      <summary>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 10 17 6a6.4 6.4 0 0 1 9 9l-4 4m-3 3-4 4a6.4 6.4 0 0 1-9-9l4-4m0 9 12-12"/></svg>
+        <span lang="zh">连接原理</span><span lang="en">How it works</span>
+      </summary>
+      <div class="paper">
+        <strong><span lang="zh">书上只有一个链接</span><span lang="en">The book is a link</span></strong>
+        <p lang="zh">点书后，浏览器在当前标签页打开小屋。小屋无需安装任何插件。用浏览器后退，就能回到这里。</p>
+        <p lang="en">Select the book. Your browser opens the cabin in this tab. The cabin needs no plug-in. Use Back to return.</p>
+        <code id="snippet"></code>
+        <p lang="zh">试着把网址换成另一位作者的公开作品。无需载入对方的脚本。</p>
+        <p lang="en">Use another creator’s public web address in the link. Their scripts stay on their site.</p>
+      </div>
+    </details>
+    <nav aria-label="Language / 语言">
+      <button type="button" lang="en" aria-pressed="true">English</button>
+      <span aria-hidden="true">/</span>
+      <button type="button" lang="zh" aria-pressed="false">中文</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="caption">
+      <div class="engraving" aria-hidden="true">✧</div>
+      <h1><span lang="zh">星夜藏书室</span><span lang="en">The Star Library</span></h1>
+      <p lang="zh">书页间有座亮灯的小屋。点一下这本书。</p>
+      <p lang="en">A tiny cabin glows between the pages. Touch the book.</p>
+    </div>
+    <!-- This ordinary anchor is the whole connection. The hit area sits on the book. -->
+    <a id="passage" href="../cabin/index.html" referrerpolicy="no-referrer" data-crossing="frost">
+      <span class="book" aria-hidden="true"><i data-origin></i></span>
+      <span class="address">
+        <span lang="zh">走进雪山</span><span lang="en">Step into the snow</span>
+        <small id="host">cabin/index.html</small>
+      </span>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h21m-8-8 8 8-8 8"/></svg>
+    </a>
+  </main>
+
+  <script>
+    const link = document.querySelector('#passage');
+    const note = document.querySelector('#note');
+    const snippet = document.querySelector('#snippet');
+    const languages = document.querySelectorAll('nav button');
+    // Only these two sample pages opt in to language fragments.
+    const original = link.getAttribute('href');
+    const localPair = original === '../cabin/index.html' || /^http:\/\/localhost:\d+\/$/.test(original);
+    function language(english) {
+      document.documentElement.lang = english ? 'en' : 'zh-CN';
+      for (const btn of languages) btn.setAttribute('aria-pressed', (btn.lang === 'en') === english);
+      if (localPair) link.setAttribute('href', original + (english ? '#en' : '#zh'));
+      document.querySelector('#host').textContent = link.host || 'cabin/index.html';
+      const href = link.host ? link.href : link.getAttribute('href');
+      snippet.textContent = '<a href="' + href + '">' + (english ? 'Cabin' : '小屋') + '</a>';
+    }
+    language(location.hash !== '#zh');
+    for (const btn of languages) btn.onclick = () => {
+      const english = btn.lang === 'en';
+      language(english);
+      try { history.replaceState(null, '', english ? '#en' : '#zh'); } catch {}
+    };
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && note.open) { note.open = false; note.querySelector('summary').focus(); }
+    });
+    document.addEventListener('click', e => {
+      if (!note.contains(e.target) && !e.target.closest('nav')) note.open = false;
+    });
+
+    // The room uses DOM particles and CSS. It never requests the cabin in advance.
+    const dust = document.querySelector('#dust');
+    for (let i = 0; i < 85; i++) {
+      const fleck = document.createElement('i');
+      const icy = i < 55;
+      const x = (Math.random() - .5) * (icy ? 34 : 110);
+      const y = icy ? 63 + Math.random() * 9 : Math.random() * 100;
+      fleck.style.cssText = 'left:calc(50% + ' + x + 'vw);top:' + y + '%;color:' +
+        (icy ? '#cef4ff' : '#ffc47d') + ';animation-delay:-' + Math.random() * 12 +
+        's;animation-duration:' + (4 + Math.random() * 8) + 's;--dx:' + (Math.random() - .5) * 12 + 'vw';
+      dust.append(fleck);
+    }
+  </script>
+  <script src="../transitions/crossing.js"></script>
+  <script src="../transitions/frost.js"></script>
+  <script src="../transitions/lantern.js"></script>
+  <script src="../transitions/orbit.js"></script>
+  <script src="../transitions/picker.js"></script>
+</body>
+</html>
