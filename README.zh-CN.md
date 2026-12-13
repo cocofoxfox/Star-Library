@@ -12,7 +12,7 @@
 
 [**进入图书馆**](https://thestarlibrary.com/#zh/hall) · [搜索 100 个世界](https://thestarlibrary.com/#zh/hall/index/table) · [**让 Agent 使用 connect-worlds 技能**](#prompt-zh)
 
-https://github.com/user-attachments/assets/d505245d-027f-483d-a104-9da0528b8e66
+https://github.com/user-attachments/assets/16f026f5-9523-46b0-a399-ce285db60dd5
 
 [观看 45 秒高清演示（1080p）](media/tour-zh.mp4)
 
