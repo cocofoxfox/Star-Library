@@ -16,6 +16,19 @@ https://github.com/user-attachments/assets/58e67e42-a1b0-44f0-8e0c-534b7bef0787
 
 [Watch the 45-second tour in 1080p](media/tour-en.mp4)
 
+## Where will you go first?
+
+Choose a scene on the left or open a book on the right.
+
+<p align="center">
+  <a href="https://thestarlibrary.com/#en/gallery"><img src="media/gallery/gallery-en.jpg" width="49%" alt="Visit the gallery with ten bookshelves and a view of Saturn"></a>
+  <a href="https://thestarlibrary.com/#en/hall/book/011"><img src="media/gallery/garden-en.jpg" width="49%" alt="Open Shuiyue Garden, book 011"></a><br>
+  <a href="https://thestarlibrary.com/#en/shelf/4"><img src="media/gallery/shelf-en.jpg" width="49%" alt="Browse the underwater worlds on shelf 04"></a>
+  <a href="https://thestarlibrary.com/#en/shelf/4/book/032"><img src="media/gallery/aquarium-en.jpg" width="49%" alt="Open Kuroshio Aquarium, book 032"></a><br>
+  <a href="https://thestarlibrary.com/#en/lens/3"><img src="media/gallery/lens-en.jpg" width="49%" alt="Look through the telescope at the stars of Beyond gravity"></a>
+  <a href="https://thestarlibrary.com/#en/lens/3/book/021"><img src="media/gallery/jupiter-en.jpg" width="49%" alt="Open Jovian Depths, book 021"></a>
+</p>
+
 <a name="prompt-en"></a>
 
 ## Link Our Worlds
@@ -23,6 +36,8 @@ https://github.com/user-attachments/assets/58e67e42-a1b0-44f0-8e0c-534b7bef0787
 **Next time you build a world, leave one door open.**
 
 For example, snow falls on an open book in the library. Touch the page to step into [Aurora Cabin](https://thestarlibrary.com/examples/cabin/index.html?library=star#en). Open the wooden door to return.
+
+[![Visit Aurora Cabin beneath the northern lights](media/gallery/cabin-en.jpg)](https://thestarlibrary.com/examples/cabin/index.html?library=star#en)
 
 Pick an object in your own world and a public HTTPS link. Give your AI agent the [**connect-worlds skill**](skills/connect-worlds/SKILL.md) and a request like this:
 

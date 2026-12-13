@@ -16,6 +16,19 @@ https://github.com/user-attachments/assets/d505245d-027f-483d-a104-9da0528b8e66
 
 [观看 45 秒高清演示（1080p）](media/tour-zh.mp4)
 
+## 想先去哪儿？
+
+点左边的图走进馆内，或点右边的图直接翻开一本书。
+
+<p align="center">
+  <a href="https://thestarlibrary.com/#zh/gallery"><img src="media/gallery/gallery-zh.jpg" width="49%" alt="走进书廊，窗外是土星"></a>
+  <a href="https://thestarlibrary.com/#zh/hall/book/011"><img src="media/gallery/garden-zh.jpg" width="49%" alt="翻开第 011 卷《水月间 · 姑苏园林》"></a><br>
+  <a href="https://thestarlibrary.com/#zh/shelf/4"><img src="media/gallery/shelf-zh.jpg" width="49%" alt="浏览第 04 架的海底世界"></a>
+  <a href="https://thestarlibrary.com/#zh/shelf/4/book/032"><img src="media/gallery/aquarium-zh.jpg" width="49%" alt="翻开第 032 卷《黑潮大水槽》"></a><br>
+  <a href="https://thestarlibrary.com/#zh/lens/3"><img src="media/gallery/lens-zh.jpg" width="49%" alt="透过望远镜看「飞出引力井」的星空"></a>
+  <a href="https://thestarlibrary.com/#zh/lens/3/book/021"><img src="media/gallery/jupiter-zh.jpg" width="49%" alt="翻开第 021 卷《木星云层飞行》"></a>
+</p>
+
 <a name="prompt-zh"></a>
 
 ## Link Our Worlds · 连接世界
@@ -23,6 +36,8 @@ https://github.com/user-attachments/assets/d505245d-027f-483d-a104-9da0528b8e66
 **下次造世界时，留一扇门。**
 
 比如，图书馆的桌上有一本正在下雪的书。轻触书页，就能走进[极光小屋](https://thestarlibrary.com/examples/cabin/index.html?library=star#zh)。推开小屋的木门，就回到了图书馆。
+
+[![走进极光下的雪山小屋](media/gallery/cabin-zh.jpg)](https://thestarlibrary.com/examples/cabin/index.html?library=star#zh)
 
 选一件自己世界里的物品，再选一个公开的 HTTPS 网址。把 [**connect-worlds 接入技能**](skills/connect-worlds/SKILL.zh-CN.md)交给你的 AI Agent，试着这样说：
 
