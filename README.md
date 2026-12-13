@@ -73,7 +73,7 @@ You choose where it leads. A return link is optional. To give visitors a way bac
 
 Search by title, keyword, ID, domain or X handle. Filter by theme, save worlds for later or [get the full CSV catalog](catalog/worlds.csv). On independent sites, use **Back** to return, or choose **New tab** before you leave.
 
-> **Stay safe.** External sites can change and may contain phishing pages or malware. If something looks suspicious, close the page. Do not download files or enter personal information. [Report a suspicious link privately](SECURITY.md#unsafe-link) · [Report a broken link](https://github.com/cocofoxfox/Star-Library/issues/new?template=broken-link.md)
+> **Stay safe.** If you suspect phishing or malware, close the page. Report unsafe or broken links in [GitHub Issues](https://github.com/cocofoxfox/Star-Library/issues/new?template=broken-link.md) to warn other visitors. Share the world ID and a brief description. Omit URLs and personal details. We can disable, fix or remove the link.
 
 ## Community
 

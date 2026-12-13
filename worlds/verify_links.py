@@ -89,15 +89,18 @@ def check(browser, lang):
         for url in [hub + fragment, discord, wechat]:
             assert '(' + url + ')' in text, url
         policy = 'SECURITY' + suffix
-        assert '(' + policy + '#unsafe-link)' in text
-        assert 'name="unsafe-link"' in (readme.parent / policy).read_text(encoding='utf-8')
-        assert (ROOT / '.github/ISSUE_TEMPLATE' / ('broken-link' + suffix)).is_file()
+        form = 'broken-link' + suffix
+        report = PROJECT + '/issues/new?template=' + form
+        policy_text = (readme.parent / policy).read_text(encoding='utf-8')
+        assert 'name="unsafe-link"' in policy_text
+        assert f'({report})' in text and f'({report})' in policy_text
+        assert (ROOT / '.github/ISSUE_TEMPLATE' / form).is_file()
         if lang == 'zh':
             assert 'src="../wechat/group.png"' in text
         else:
             assert 'wechat/group.png' not in text
         assert get('#guide > p > a').evaluate_all('links=>links.map(a=>a.href)') == [
-            guide, discord, wechat]
+            report, guide, discord, wechat]
         group = ctx.new_page()
         group.on('pageerror', lambda e: errors.append(str(e)))
         group.goto(hub + fragment)

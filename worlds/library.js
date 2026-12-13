@@ -819,6 +819,8 @@ function returnLink(){
 function about(){
   closeFocus=document.activeElement;
   $('infoTitle').textContent=tr('参观指南','Visitor guide');
+  const report=project+'/issues/new?template=broken-link'+tr('.zh-CN.md','.md');
+  const issueLink='<a href="'+report+'" target="_blank" rel="noopener noreferrer">GitHub Issues</a>';
   $('guide').innerHTML=tr(
    '<p><b>试走一趟</b>　点主厅桌上的雪山书，走进极光小屋。点左上角的图标，或推开灯笼旁的木门，就能回到主厅。</p>'+
    '<p><b>去别人的世界</b>　点窗户或书脊翻书。点「进入世界」后，可用浏览器后退。想把原书留在这里，选「新标签页」，逛完关掉新标签页。如果作者放了回馆图标，点它就能直接回到主厅。</p>'+
@@ -827,7 +829,8 @@ function about(){
    '<p><b>观星</b>　点书廊尽头的行星或主厅里的望远镜。每张星图有十本书。点一颗星翻书，点右下方的调焦轮换一颗星。书架和望远镜之间可以切换，主题会保留。</p>'+
    '<p><b>手边的工具</b>　按 / 搜索，Esc 返回。声音默认关闭。收藏和翻阅记录保存在本浏览器，在「收藏」中可以导出书签。</p>'+
    '<p><b>外部作品</b>　图为本站原创情境插画。各站独立运营，作品权利归各自权利人，收录不代表合作或安全担保。公开链接的内容、隐私规则和可用性可能变化。X 帖子可能来自分享者。请先核对域名。可疑时退出，不要安装软件或输入敏感信息。第 08 架含战争和恐怖场景。</p>'+
-   '<p>部分作品需要电脑或 WebGPU，可能自带声音。纠错或移除请向维护者提供编号。安全问题请私下报告。</p>',
+   '<p>部分作品需要电脑或 WebGPU，可能自带声音。</p>'+
+   '<p>发现可疑或失效的链接，请在 '+issueLink+' 公开报告，提醒其他访客。写明世界编号和现象即可，请勿贴出网址或个人信息。我们可以暂停、修正或移除链接。</p>',
    '<p><b>Try a round trip</b>　Select the snowy book on the desk to visit Aurora Cabin. Select the star and book at the top left, or open the door by the lantern to return to the hall.</p>'+
    '<p><b>Visit another world</b>　Select a window or a book. Choose Enter world, then use Back in your browser. To keep your book open, choose New tab and close that tab when you finish. The library icon appears only where the creator adds it.</p>'+
    '<p><b>Hall</b>　The brass sphere picks a book. The quill opens your bookmarks. Toggle hints with the star in the top bar.</p>'+
@@ -835,7 +838,8 @@ function about(){
    '<p><b>Telescope</b>　Select the planet at the end of the gallery or the telescope in the hall. Each sky has ten stars. Select a star to open its book. The brass dial selects the next star. Switch between a shelf and its sky to explore the same group.</p>'+
    '<p><b>Controls</b>　Press / to search and Esc to return. Sound starts off. History and bookmarks stay in this browser. Open Bookmarks to export your saved worlds.</p>'+
    '<p><b>External works</b>　We made the illustrations. Independent sites and creators retain their rights. A link does not imply a partnership or safety guarantee. Content, privacy terms and availability can change. X posts can come from other people. Check the domain. Leave suspicious sites without installing software or sharing sensitive information. Shelf 08 includes war and horror.</p>'+
-   '<p>Some sites require a computer or WebGPU. They may play audio. Give the maintainers the book number to request a correction or removal. Report security concerns privately.</p>');
+   '<p>Some sites require a computer or WebGPU. They may play audio.</p>'+
+   '<p>Report unsafe or broken links in '+issueLink+' to warn other visitors. Share the world ID and a brief description. Omit URLs and personal details. We can disable, fix or remove the link.</p>');
   const codeLink=document.createElement('a');
   codeLink.href=project+tr('/blob/main/docs/README.zh-CN.md','');
   codeLink.target='_blank';

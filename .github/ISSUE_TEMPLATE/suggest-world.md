@@ -13,4 +13,4 @@ title: "[World] "
 **What should we look for?**
 
 <!-- Optional: creator, original post, controls or content notices. Do not share private links or keys.
-For security concerns use SECURITY.md. -->
+For unsafe or broken links, use the "Unsafe or broken world link" template. -->

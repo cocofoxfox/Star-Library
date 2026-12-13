@@ -6,22 +6,24 @@
 
 星夜图书馆提供指向独立作品的单向链接。作者无需加入项目或放置回链。列出作品不表示双方存在合作关系，也不代表作者认可本项目。作品权利归各权利人。第三方网站自行决定内容、收费、登录、隐私和使用条款。访问前请核对域名。链接可能变化、失效或重定向，我们无法保证外部网站的内容、安全性或可用性。
 
-**更正署名或移除作品**　请在本仓库开 Issue，注明作品名、清单编号和希望调整的内容。无需公开个人证件或私人联系方式。维护者只能调整自己控制的列表和示例。涉及安全隐患时，请按下方的私密渠道处理。
-
-**打不开或走错地方**。在放置入口的项目提交 [Issue](https://github.com/cocofoxfox/Star-Library/issues/new?template=broken-link.zh-CN.md)。说明世界名称、物品位置、时间、预期与实际结果。知道修法时，可以提交小范围的修改。每位作者决定是否采用。
+图书馆不会检查或担保第三方网站。公开源码不能证明当前部署的内容安全。目标可能重定向或随时更改。不要把访客提交的任意网址自动变成跳转目标。
 
 <a name="unsafe-link"></a>
 
-## 可疑网站或恶意下载
+## 可疑、失效或跳转错误的链接
 
-立即关闭页面。不要重新打开网站、下载文件或输入个人信息。
+遇到疑似钓鱼页面或恶意下载，请立即关闭页面。不要下载文件、输入个人信息或重新打开网站核实。
 
-请通过网站托管平台的举报入口私下报告。若 GitHub 已启用私密报告，可选择 **Security → Report a vulnerability**。没有私密入口时，可[向维护者询问私密联系方式](https://github.com/cocofoxfox/Star-Library/issues/new?title=如何私下报告安全问题)。公开 Issue 只用于询问联系方式。请勿公开可疑网址、文件、漏洞细节、密钥或个人资料。
+[查看公开报告](https://github.com/cocofoxfox/Star-Library/issues)。如果已有同一问题，请在原 Issue 下补充信息。否则请[提交公开 Issue](https://github.com/cocofoxfox/Star-Library/issues/new?template=broken-link.zh-CN.md)，让其他访客知道哪个世界可能有风险。
 
-私下报告时，请提供世界编号、发现时间和简短说明。
+请在标题中注明世界编号和问题，正文简述时间和现象。不要贴出可疑网址、附件、账号或个人资料。尚未核实的风险请标为「疑似」。
 
-**给维护者**。先暂停自己能控制的可疑入口。用物品名标明“待核实”。向受影响的作者私下说明发现时间和现象。作者修复或移除目标后，再决定是否恢复链接。没有统一的关停开关。其他副本和他人托管的网站仍由各自的作者负责。
+维护者可以先暂停可疑入口，在 Issue 中更新核查结果，再决定恢复、修正或移除链接。我们只能处理图书馆内的入口，无法关闭第三方网站。
 
-图书馆不会检查或担保第三方网站。公开源码不能证明当前部署的内容安全。目标可能重定向或随时更改。不要把访客提交的任意网址自动变成跳转目标。
+## 更正署名或移除作品
 
-[GitHub 私密报告](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)
+[提交申请](https://github.com/cocofoxfox/Star-Library/issues/new)，写明世界编号、名称和希望调整的内容。无需公开个人证件或私人联系方式。
+
+## 图书馆代码漏洞
+
+请勿在公开 Issue 里披露漏洞细节或密钥。若仓库已开启 [GitHub 私密漏洞报告](https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately)，请使用该入口。否则请在 Issue 里仅询问安全联系方式。

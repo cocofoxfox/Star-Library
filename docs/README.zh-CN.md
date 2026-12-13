@@ -73,7 +73,7 @@ https://github.com/user-attachments/assets/16f026f5-9523-46b0-a399-ce285db60dd5
 
 可以搜名称、关键词、编号、域名或 X 账号，也可以按主题筛选、收藏作品或[下载完整 CSV 总表](../catalog/worlds.csv)。进入独立网站后，用浏览器后退就能回来。想保留当前书页，可以选「新标签页」。
 
-> **安全提醒**　外部网站可能更换内容，也可能出现钓鱼页面或恶意下载。遇到可疑提示，请立即关闭页面，不要下载文件或输入个人信息。[私下报告可疑链接](SECURITY.zh-CN.md#unsafe-link) · [报告失效链接](https://github.com/cocofoxfox/Star-Library/issues/new?template=broken-link.zh-CN.md)
+> **安全提醒**　遇到疑似钓鱼页面或恶意下载，请立即关闭页面。发现可疑或失效的链接，请在 [GitHub Issues](https://github.com/cocofoxfox/Star-Library/issues/new?template=broken-link.zh-CN.md) 公开报告，提醒其他访客。写明世界编号和现象即可，请勿贴出网址或个人信息。我们可以暂停、修正或移除有问题的链接。
 
 ## 社区
 
