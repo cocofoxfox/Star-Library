@@ -12,7 +12,7 @@ We built The Star Library to bring them together. Look through a window, point t
 
 [**Enter the library**](https://thestarlibrary.com/#en/hall) · [Search 100 worlds](https://thestarlibrary.com/#en/hall/index/table) · [**Use the connect-worlds skill**](#prompt-en)
 
-<video controls preload="none" playsinline width="100%" poster="worlds/art/hall.webp" src="media/tour-en.mp4" aria-label="The Star Library · 45-second tour"></video>
+https://github.com/user-attachments/assets/58e67e42-a1b0-44f0-8e0c-534b7bef0787
 
 [Watch the 45-second tour in 1080p](media/tour-en.mp4)
 

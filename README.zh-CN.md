@@ -12,7 +12,7 @@
 
 [**进入图书馆**](https://thestarlibrary.com/#zh/hall) · [搜索 100 个世界](https://thestarlibrary.com/#zh/hall/index/table) · [**让 Agent 使用 connect-worlds 技能**](#prompt-zh)
 
-<video controls preload="none" playsinline width="100%" poster="worlds/art/hall.webp" src="media/tour-zh.mp4" aria-label="星夜图书馆 · 45 秒演示"></video>
+https://github.com/user-attachments/assets/d505245d-027f-483d-a104-9da0528b8e66
 
 [观看 45 秒高清演示（1080p）](media/tour-zh.mp4)
 
