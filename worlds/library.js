@@ -549,8 +549,9 @@ function renderIndex(){
   attr(q,tr('搜索书名、标签、编号、域名或 X 账号','Search title, tags, number, domain or X handle'));
   searchHint();
   q.value=query;
-  const sel=attr($('category'),tr('按主题筛选','Filter by theme'));
+  const sel=attr($('category'),tr('筛选作品','Filter worlds'));
   sel.innerHTML='<option value="-1">'+tr('全部主题','All themes')+'</option>'+
+    '<option value="-3">'+tr('只看游戏','Games only')+'</option>'+
     '<option value="-2">'+tr('馆藏精选','Featured')+'</option>'+themes.map((g,i)=>
     '<option value="'+i+'">'+safe(g[lang])+'</option>').join('');
   sel.value=filter;
@@ -561,7 +562,7 @@ function renderIndex(){
   button('pagePrev','next',tr('上一页','Previous page'),true);
   button('pageNext','next',tr('下一页','Next page'));
   attr($('pageNo'),tr('输入页码','Page number'));
-  $('catalog').querySelector('.catNote').textContent=tr('封面为情境插画。003 含闪光与惊悚画面，066 含空战，第 08 架含战争和恐怖场景。','Illustrated covers. 003 includes flashes and scares, 066 includes aerial combat, and shelf 08 includes war and horror.');
+  $('catalog').querySelector('.catNote').textContent=tr('部分作品含闪光、战斗或惊悚画面。进入前请看书页提示和目标域名。','Some works include flashes, combat or frightening scenes. Check the notes and domain before you enter.');
   if(!directory.ready()){
     loadDirectory().then(()=>{if(catalog){updateCollection();$('volumes').scrollTop=scroll;}});
   }
@@ -572,12 +573,17 @@ function renderIndex(){
 function results(){
   return directory.find(query,filter,favourites?saved:null,newest);
 }
+function referenceLabel(v){
+  if(v.x)return postName(v.id);
+  if(v.video)return ({'www.youtube.com':'YouTube','www.bilibili.com':'Bilibili','vimeo.com':'Vimeo','x.com':'X'})[new URL(v.video).hostname]||tr('演示','Video');
+  return v.source?tr('出处','Source'):'—';
+}
 function tableRow(v){
   const id=v.id;
   return '<div class="record"><button data-open="'+id+'"><span class="serial">'+number(id)+'</span>'+
     '<span class="recordTitle">'+safe(v[lang])+'<small>'+safe(v.host)+'</small></span>'+
     '<span class="theme">'+safe(themes[v.gi][lang])+'</span>'+
-    '<span class="credit">'+(v.x?safe(postName(id)):'—')+'</span></button>'+pin(id)+'</div>';
+    '<span class="credit">'+safe(referenceLabel(v))+'</span></button>'+pin(id)+'</div>';
 }
 function card(v){
   const id=v.id;
@@ -652,7 +658,7 @@ $('volumes').onclick=e=>{
 
 $('export').onclick=()=>{
   if(!saved.size)return;
-  const records=[...saved].map(id=>number(id)+' · ['+entries[id].zh+' / '+entries[id].en+']('+entries[id].url+')'+(entries[id].x?' · [X]('+entries[id].x+')':''));
+  const records=[...saved].map(id=>number(id)+' · ['+entries[id].zh+' / '+entries[id].en+']('+entries[id].url+')'+((entries[id].x||entries[id].video||entries[id].source)?' · ['+referenceLabel(entries[id])+']('+(entries[id].x||entries[id].video||entries[id].source)+')':''));
   const text='# LinkOurWorlds · '+tr('我的收藏','Bookmarks')+'\n\n'+tr('外部站点由各自作者维护。打开前请核对域名。','External sites are independent. Check each domain before visiting.')+'\n\n'+records.join('\n\n')+'\n';
   const link=document.createElement('a');
   link.href=URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));
@@ -685,8 +691,9 @@ function pageContent(book){
   const v=entries[book];
   const effect=({2:'orbit',3:'frost',5:'frost',7:'orbit',9:'orbit'})[v.gi]||'lantern';
   const url=v.url;
-  const source=v.x?'<i class="divider"></i><a class="src" rel="noopener noreferrer" target="_blank" referrerpolicy="no-referrer" href="'+safe(v.x)+'" aria-label="'+
-    safe(tr('在新标签页查看 X 来源','Open the related X post in a new tab')+' '+postName(book))+'">X · '+safe(postName(book))+icon('out')+'</a>':'';
+  const ref=v.x||v.video||v.source;
+  const caption=v.x?'X · '+postName(book):v.video?tr('演示','Video')+' · '+referenceLabel(v):tr('出处','Source');
+  const source=ref?'<i class="divider"></i><a class="src" rel="noopener noreferrer" target="_blank" referrerpolicy="no-referrer" href="'+safe(ref)+'">'+safe(caption)+icon('out')+'</a>':'';
   const tag=advisory(v)?'<p class="warning">'+advisory(v)+'</p>':'';
   return '<div class="leftPage">'+covers(book)+'<p>'+(book<100?tr('情境插画 · 非实景截图','Original illustration'):tr('星夜图书馆 · 馆藏编号','Star Library · Catalog number'))+'</p></div>'+
    '<div class="rightPage"><span class="folioNo">'+safe(themes[v.gi][lang])+'　·　'+number(book)+'</span>'+
@@ -897,7 +904,7 @@ function remember(mode='replace'){
   const state={library:1,lang,scene,shelf,sky,star,book,catalog,favourites,query,filter,pageNo,tableView,newest,
     scroll:$('volumes').scrollTop,x:(viewport.scrollLeft+innerWidth/2)*aw/(place.clientWidth||innerWidth)};
   const hash='#'+lang+'/'+scene+((scene==='shelf'||scene==='lens')?'/'+(scene==='lens'?sky+1:shelf+1):'')+
-    (catalog?'/'+(favourites?'saved':'index')+(tableView?'/table':''):'')+(book!==null?'/book/'+number(book):'');
+    (catalog?'/'+(favourites?'saved':'index')+(tableView?'/table':'')+(filter===-3?'/game':''):'')+(book!==null?'/book/'+number(book):'');
   if(mode==='push'&&location.hash!==hash)depth++;
   else mode='replace';
   state.depth=depth;
@@ -917,7 +924,7 @@ function restore(state){
   sky=s.sky??(target==='lens'&&bounded(section,10)?section:2);
   star=s.star??0;
   catalog=s.catalog??(from.includes('index')||from.includes('saved'));
-  favourites=s.favourites??from.includes('saved');query=s.query||'';filter=s.filter??-1;scroll=s.scroll||0;
+  favourites=s.favourites??from.includes('saved');query=s.query||'';filter=s.filter??(from.includes('game')?-3:-1);scroll=s.scroll||0;
   tableView=s.tableView??from.includes('table');pageNo=s.pageNo||1;newest=s.newest??false;
   const pos=from.indexOf('book'),ix=pos===-1?-1:Number(from[pos+1])-1;
   book=Number.isInteger(s.book)&&entries[s.book]?s.book:Number.isInteger(ix)&&entries[ix]?ix:null;

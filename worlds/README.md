@@ -2,17 +2,21 @@
 
 # Star Library
 
-**LinkOurWorlds**　·　100 featured worlds　·　2026-12-13
+<!-- catalog-counts -->
+**226 worlds, including 102 games**
+<!-- /catalog-counts -->
+
+**LinkOurWorlds**　·　[Full index](index.html#en/hall/index/table)　·　[Games only](index.html#en/hall/index/table/game)
 
 [Full catalog](../catalog/worlds.csv) · [Catalog guide](../catalog/README.md) · [Integration skill](../skills/connect-worlds/SKILL.md)
 
 Open [Star Library](index.html#en) locally. Select a window, or take the stairs and go through the arch. Select a brass plaque to see a shelf or a spine to open a book. Each of the ten skies has ten stars. Toggle hints and sound at the top right. Press `/` to search and `Esc` to return. Swipe on narrow screens.
 
-Follow ten routes through a hundred worlds. Select a title to visit a world or X to see the related post. Use Back to return, or choose **New tab** in the library to keep your book open. We chose the order of the stops. Each link stands on its own. Creators do not need to link back. To try both directions, select the snowy book in the hall, then the [library icon](../README.md#icon-en) at the top left in Aurora Cabin.
+These ten routes cover the books on the shelves. Select a title to visit the original site. The last column links to a source. Use Back to return, or choose **New tab** in the library to keep your book open. We chose the order of the stops. Each link stands on its own. Creators do not need to link back. To try both directions, select the snowy book in the hall, then the [library icon](../README.md#icon-en) at the top left in Aurora Cabin.
 
 > **External links**　Creators or platforms operate these sites. The respective owners retain their rights. A listing does not imply a partnership, permission or a safety review. Sites can change, redirect or go offline. We cannot guarantee their content, safety or availability. Check the domain first. If a prompt looks suspicious, leave without sharing sensitive data or installing software. [Report a problem or request removal](../SECURITY.md#en).
 
-On 13 December 2026, we checked the responses, titles and public descriptions of 100 destinations. We did not test every experience in full or verify all the X posts. Some works require a desktop browser or WebGPU. Audio may play. Book 003 includes flashes and frightening scenes. Book 066 includes aerial combat. Route 08 includes war and horror. The X account can belong to someone who shared the work.
+On 13 December 2026, we checked the responses, titles and public descriptions of the first set of destinations (001–100). We did not test every experience in full or verify all the X posts. Some works require a desktop browser or WebGPU. Audio may play. Book 003 includes flashes and frightening scenes. Book 066 includes aerial combat. Route 08 includes war and horror. The X account can belong to someone who shared the work.
 
 [01 Night transit](#route-1) · [02 Courtyards & mountains](#route-2) · [03 Beyond gravity](#route-3) · [04 Into the blue](#route-4) · [05 Inside architecture](#route-5) · [06 Wind through the valley](#route-6) · [07 Chasing the horizon](#route-7) · [08 After dark](#route-8) · [09 Imagined cities](#route-9) · [10 Light & echoes](#route-10)
 
@@ -22,7 +26,7 @@ On 13 December 2026, we checked the responses, titles and public descriptions of
 
 Walk the platform at Kōenji, take the Paris Métro, then frame a night shot in Kowloon.
 
-| # | Visit | Domain | X |
+| # | Visit | Domain | Source |
 |---|---|---|---|
 | 001 | [Kōenji Station](https://norio.github.io/tokyo-platform/) | `norio.github.io` | [@norio](https://x.com/norio/status/2131837319884013804) |
 | 002 | [Paris Métro](https://metro-paris-simulator.openai.chatgpt.site/) | `metro-paris-simulator.openai.chatgpt.site` | [@Dimillian](https://x.com/Dimillian/status/2131480908460957867) |
@@ -41,7 +45,7 @@ Walk the platform at Kōenji, take the Paris Métro, then frame a night shot in 
 
 Start in a Suzhou garden. Follow a stream into Peach Blossom Spring, then fly through an ink landscape.
 
-| # | Visit | Domain | X |
+| # | Visit | Domain | Source |
 |---|---|---|---|
 | 011 | [Shuiyue Garden](https://skynet2000.github.io/shuiyue-garden/) | `skynet2000.github.io` | [@skynet_tiantian](https://x.com/skynet_tiantian/status/2131724497103556907) |
 | 012 | [Peach Blossom Spring](https://jimliu.github.io/taohuayuan/) | `jimliu.github.io` | [@dotey](https://x.com/dotey/status/2131909617349480880) |
@@ -60,13 +64,13 @@ Start in a Suzhou garden. Follow a stream into Peach Blossom Spring, then fly th
 
 Fly through the clouds of Jupiter. Visit an orbital station, then see how light bends near a black hole.
 
-| # | Visit | Domain | X |
+| # | Visit | Domain | Source |
 |---|---|---|---|
 | 021 | [Jovian Depths](https://jovian-depths.vercel.app/) | `jovian-depths.vercel.app` | [@AIandDesign](https://x.com/AIandDesign/status/2131589796099469565) |
 | 022 | [Navigator Station](https://atlas.finiyang.com/works/navigator-station/) | `atlas.finiyang.com` | [@FiniYang](https://x.com/FiniYang/status/2129492154401624361) |
 | 023 | [The Event Horizon](https://event-horizon.lucian-sw-kim.chatgpt.site) | `event-horizon.lucian-sw-kim.chatgpt.site` | [@lucian__03](https://x.com/lucian__03/status/2131695712278819034) |
 | 024 | [Void Explorer](https://void-explorer.openai.chatgpt.site/) | `void-explorer.openai.chatgpt.site` | [@KeisukeIshikawa](https://x.com/KeisukeIshikawa/status/2099785223827259515) |
-| 025 | [Astra · A Dream in Orbit](https://astra-dream.nxank4.chatgpt.site) | `astra-dream.nxank4.chatgpt.site` | [@ReadEpoch](https://x.com/ReadEpoch/status/2096505770204655989) |
+| 025 | [Astra · A Dream in Orbit](https://astra-dream.nxank4.chatgpt.site) | `astra-dream.nxank4.chatgpt.site` | [Source](https://github.com/xianyu110/awesome-gpt-6-astra/blob/4c7b8febb132efdae748404e32697f0ec987abf0/data/playable-demos.json#L2049-L2056) |
 | 026 | [ARES · Mars Ride](https://deaglepc.github.io/ares-mars-ride/) | `deaglepc.github.io` | [@DeaglePc](https://x.com/DeaglePc/status/2131727399922381299) |
 | 027 | [Wildwake Rally](https://wildwake-rally.vercel.app/) | `wildwake-rally.vercel.app` | [@DefyEntropyV](https://x.com/DefyEntropyV/status/2100226359649820721) |
 | 028 | [Gravitational Bloom](https://gravitational-bloom.opencrepaldi01.chatgpt.site) | `gravitational-bloom.opencrepaldi01.chatgpt.site` | [@BuilderGuest](https://x.com/BuilderGuest/status/2095946502988288116) |
@@ -79,7 +83,7 @@ Fly through the clouds of Jupiter. Visit an orbital station, then see how light 
 
 Dive beneath the surface. Come up for air in Pelagic and watch the sky change.
 
-| # | Visit | Domain | X |
+| # | Visit | Domain | Source |
 |---|---|---|---|
 | 031 | [Slopwater](https://games.tslop.org/slopwater/) | `games.tslop.org` | [@theo](https://x.com/theo/status/2131472985521607127) |
 | 032 | [Kuroshio Aquarium](https://kuroshio-aquarium.midori-tatsuta.workers.dev/) | `kuroshio-aquarium.midori-tatsuta.workers.dev` | [@midori_tatsuta](https://x.com/midori_tatsuta/status/2131536175278305510) |
@@ -98,7 +102,7 @@ Dive beneath the surface. Come up for air in Pelagic and watch the sky change.
 
 Walk from a pool to a coastal villa. Follow the light across tile, glass and concrete.
 
-| # | Visit | Domain | X |
+| # | Visit | Domain | Source |
 |---|---|---|---|
 | 041 | [Afterlight · Piscine des Ormes](https://afterlight-piscine-des-ormes.openai.chatgpt.site/) | `afterlight-piscine-des-ormes.openai.chatgpt.site` | [@Dimillian](https://x.com/Dimillian/status/2131676819099361417) |
 | 042 | [Sierra Villa](https://sierra-villa-aidaros.aidarosstore.chatgpt.site/) | `sierra-villa-aidaros.aidarosstore.chatgpt.site` | [@aidarosgo3](https://x.com/aidarosgo3/status/2102624713965019266) |
@@ -117,7 +121,7 @@ Walk from a pool to a coastal villa. Follow the light across tile, glass and con
 
 Walk under the trees. In Aerie, fly above the canopy for another view.
 
-| # | Visit | Domain | X |
+| # | Visit | Domain | Source |
 |---|---|---|---|
 | 051 | [Brackenmere](https://brackenmere-valley.leonl2.chatgpt.site/) | `brackenmere-valley.leonl2.chatgpt.site` | [@LexnLin](https://x.com/LexnLin/status/2106463734336307362) |
 | 052 | [Verdant Forest](https://verdant-forest.lexn8.chatgpt.site/) | `verdant-forest.lexn8.chatgpt.site` | [X](https://x.com/i/status/2096367614805373200) |
@@ -136,7 +140,7 @@ Walk under the trees. In Aerie, fly above the canopy for another view.
 
 Ride a bicycle, sail across the desert, then take a flight. Notice how the sense of speed changes.
 
-| # | Visit | Domain | X |
+| # | Visit | Domain | Source |
 |---|---|---|---|
 | 061 | [Sunwind · Aurelia](https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/) | `sunwind-cycling-h7k9.tokengremlin.chatgpt.site` | [@TokenGremlin](https://x.com/TokenGremlin/status/2131553197080576035) |
 | 062 | [Desert Crossing](https://desert-crossing.tylerryu.chatgpt.site/) | `desert-crossing.tylerryu.chatgpt.site` | [@PixiJS](https://x.com/PixiJS/status/2103552783773524151) |
@@ -155,7 +159,7 @@ Ride a bicycle, sail across the desert, then take a flight. Notice how the sense
 
 This route includes war and horror scenes. Skip ahead to the next route if you prefer.
 
-| # | Visit | Domain | X |
+| # | Visit | Domain | Source |
 |---|---|---|---|
 | 071 | [Black Rain](https://blackrain-last-district-7gz.tokengremlin.chatgpt.site) | `blackrain-last-district-7gz.tokengremlin.chatgpt.site` | [@TokenGremlin](https://x.com/TokenGremlin/status/2131546330287784256) |
 | 072 | [Vespers of the Drowned](https://vespers-requiem.tokengremlin.chatgpt.site/) | `vespers-requiem.tokengremlin.chatgpt.site` | [@TokenGremlin](https://x.com/TokenGremlin/status/2131539183445446770) |
@@ -174,7 +178,7 @@ This route includes war and horror scenes. Skip ahead to the next route if you p
 
 Visit an imaginary city and a real coastline. Look for the waterways, then the skyline.
 
-| # | Visit | Domain | X |
+| # | Visit | Domain | Source |
 |---|---|---|---|
 | 081 | [Invisible Cities](https://p.migdal.pl/invisible-cities-astra/) | `p.migdal.pl` | [@pmigdal](https://x.com/pmigdal/status/2107065365281001832) |
 | 082 | [Poseidia](https://poseidia.vercel.app/) | `poseidia.vercel.app` | [@DannyLimanseta](https://x.com/DannyLimanseta/status/2103169095034400772) |
@@ -193,7 +197,7 @@ Visit an imaginary city and a real coastline. Look for the waterways, then the s
 
 Ride into the dawn with music. Turn a bronze mechanism, then change the shadows of a single sculpture.
 
-| # | Visit | Domain | X |
+| # | Visit | Domain | Source |
 |---|---|---|---|
 | 091 | [The Road Dreams](https://the-road-dreams.x2026283037.chatgpt.site) | `the-road-dreams.x2026283037.chatgpt.site` | [X](https://x.com/i/status/2096313256264765440) |
 | 092 | [Infinite Garden](https://infinite-garden.yelin8130.chatgpt.site/) | `infinite-garden.yelin8130.chatgpt.site` | [X](https://x.com/i/status/2096317379034935342) |

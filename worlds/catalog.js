@@ -10,7 +10,7 @@ function createWorldIndex(groups, other, total) {
     const theme=themes[v.gi];
     v.host=new URL(v.url).hostname;
     v.handle=v.x?.split('/')[3]||'';
-    v.search=normalized([v.zh,v.en,v.tags,v.host,theme.zh,theme.en,theme.code,
+    v.search=normalized([v.zh,v.en,v.tags,v.kind,v.genre,v.host,theme.zh,theme.en,theme.code,
       v.handle&&v.handle!=='i'?'@'+v.handle:''].join(' '));
     entries[v.id]=v;
   }
@@ -47,7 +47,7 @@ function createWorldIndex(groups, other, total) {
     const key=normalized(text),terms=key.split(/\s+/);
     const id=/^#?\d+$/.test(key)?Number(key.replace('#',''))-1:null;
     const result=all.filter(v=>
-      (!bookmarks||bookmarks.has(v.id))&&(theme===-1||(theme===-2?v.featured:v.gi===theme))&&
+      (!bookmarks||bookmarks.has(v.id))&&(theme===-1||(theme===-2?v.featured:theme===-3?v.kind==='game':v.gi===theme))&&
       (!key||(id!==null?v.id===id:terms.every(word=>v.search.includes(word)))));
     return newest?result.reverse():result;
   }

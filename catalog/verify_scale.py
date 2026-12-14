@@ -30,7 +30,7 @@ def sample(root, size):
                          url=f'https://worlds.example/observation/{i}/', theme=theme, slot='',
                          tags=f'模拟 星图 sample zone{i%47} test{i}z', x='',
                          hint='Open the map to discover a new sky.', hint_zh='展开星图，看看另一片天空。',
-                         notice='', notice_zh=''))
+                         notice='', notice_zh='', kind='science', genre='', device='web', video='', source=''))
     # Swap two featured slots, then move one old world into the larger directory.
     data[0]['slot'],data[1]['slot'] = data[1]['slot'],data[0]['slot']
     data[9]['slot']=''

@@ -2,17 +2,21 @@
 
 # 星夜图书馆
 
-**LinkOurWorlds**　·　100 个精选世界　·　2026-12-13
+<!-- catalog-counts -->
+**全馆 226 个项目，其中 102 款游戏**
+<!-- /catalog-counts -->
+
+**LinkOurWorlds**　·　[浏览完整图录](index.html#zh/hall/index/table)　·　[只看游戏](index.html#zh/hall/index/table/game)
 
 [完整总表](../catalog/worlds.csv) · [维护方法](../catalog/README.zh-CN.md) · [接入 Skill](../skills/connect-worlds/SKILL.zh-CN.md)
 
 本地打开 [星夜图书馆](index.html#zh/hall)。在主厅点一扇窗，或点旋梯和拱门上楼。在书廊，点铜牌走近书架，点书脊直接翻书。望远镜里的十张星图各有十颗星。右上角可以开关标记和环境声。按 `/` 搜索，按 `Esc` 返回。窄屏可左右滑动。
 
-沿着十条路线探索一百个世界。直接点作品名进入，点 X 看相关帖子。用浏览器后退，或在图书馆的书页上选「新标签页」保留原书。每一站都是独立入口，顺序由我们推荐。收录不要求对方放置回链。想试试双向连接？点主厅桌上的雪山书，再点极光小屋左上角的[回馆图标](../docs/README.zh-CN.md#icon-zh)。
+以下十条路线只介绍书架精选。点作品名进入原站，最后一列链接到相关出处。用浏览器后退，或在图书馆的书页上选「新标签页」保留原书。每一站都是独立入口，顺序由我们推荐。收录不要求对方放置回链。想试试双向连接？点主厅桌上的雪山书，再点极光小屋左上角的[回馆图标](../docs/README.zh-CN.md#icon-zh)。
 
 > **外部链接说明**　作品由各自的创作者或平台运营，权利归各权利人。收录不表示合作、授权或安全背书。链接可能失效、改版或重定向。本站无法保证内容、安全性或可用性。进入前请看清域名。遇到异常提示，请退出，不要输入敏感信息或安装软件。[报告问题或申请移除](../docs/SECURITY.zh-CN.md#zh)。
 
-2026 年 12 月 13 日核对了 100 个目的页的响应、标题及公开资料。未逐一通关或核实所有 X 帖子。部分作品需桌面浏览器或 WebGPU，可能有声音。003 含闪光和惊悚画面，066 含空战，第八条路线含战争及恐怖场景。X 列是出处线索，分享者可能与创作者不同。
+2026 年 12 月 13 日核对了首批作品页面（编号 001–100）的响应、标题及公开资料。未逐一通关或核实所有 X 帖子。部分作品需桌面浏览器或 WebGPU，可能有声音。003 含闪光和惊悚画面，066 含空战，第八条路线含战争及恐怖场景。「出处」列提供查证线索，分享者可能与创作者不同。
 
 [01 夜班车](#route-1) · [02 山水之间](#route-2) · [03 飞出引力井](#route-3) · [04 潜入深蓝](#route-4) · [05 走进建筑](#route-5) · [06 山谷来风](#route-6) · [07 追逐地平线](#route-7) · [08 暗夜回廊](#route-8) · [09 城市与幻境](#route-9) · [10 光与回声](#route-10)
 
@@ -22,7 +26,7 @@
 
 从高圆寺的站台出发，换乘巴黎地铁。最后去九龙，拍一张夜景。
 
-| # | 进入作品 | 目标域名 | X |
+| # | 进入作品 | 目标域名 | 出处 |
 |---|---|---|---|
 | 001 | [东京高圆寺站](https://norio.github.io/tokyo-platform/) | `norio.github.io` | [@norio](https://x.com/norio/status/2131837319884013804) |
 | 002 | [巴黎地铁模拟器](https://metro-paris-simulator.openai.chatgpt.site/) | `metro-paris-simulator.openai.chatgpt.site` | [@Dimillian](https://x.com/Dimillian/status/2131480908460957867) |
@@ -41,7 +45,7 @@
 
 穿过苏州的月洞门，沿桃花溪逆流而上，再飞入一卷水墨长画。
 
-| # | 进入作品 | 目标域名 | X |
+| # | 进入作品 | 目标域名 | 出处 |
 |---|---|---|---|
 | 011 | [水月间 · 姑苏园林](https://skynet2000.github.io/shuiyue-garden/) | `skynet2000.github.io` | [@skynet_tiantian](https://x.com/skynet_tiantian/status/2131724497103556907) |
 | 012 | [桃源漫游](https://jimliu.github.io/taohuayuan/) | `jimliu.github.io` | [@dotey](https://x.com/dotey/status/2131909617349480880) |
@@ -60,13 +64,13 @@
 
 从木星云海飞向一座轨道空间站。再靠近黑洞，看看光线往哪儿弯。
 
-| # | 进入作品 | 目标域名 | X |
+| # | 进入作品 | 目标域名 | 出处 |
 |---|---|---|---|
 | 021 | [木星云层飞行](https://jovian-depths.vercel.app/) | `jovian-depths.vercel.app` | [@AIandDesign](https://x.com/AIandDesign/status/2131589796099469565) |
 | 022 | [领航员号国际空间站](https://atlas.finiyang.com/works/navigator-station/) | `atlas.finiyang.com` | [@FiniYang](https://x.com/FiniYang/status/2129492154401624361) |
 | 023 | [事件视界](https://event-horizon.lucian-sw-kim.chatgpt.site) | `event-horizon.lucian-sw-kim.chatgpt.site` | [@lucian__03](https://x.com/lucian__03/status/2131695712278819034) |
 | 024 | [虚空探索者](https://void-explorer.openai.chatgpt.site/) | `void-explorer.openai.chatgpt.site` | [@KeisukeIshikawa](https://x.com/KeisukeIshikawa/status/2099785223827259515) |
-| 025 | [星尘之梦](https://astra-dream.nxank4.chatgpt.site) | `astra-dream.nxank4.chatgpt.site` | [@ReadEpoch](https://x.com/ReadEpoch/status/2096505770204655989) |
+| 025 | [星尘之梦](https://astra-dream.nxank4.chatgpt.site) | `astra-dream.nxank4.chatgpt.site` | [出处](https://github.com/xianyu110/awesome-gpt-6-astra/blob/4c7b8febb132efdae748404e32697f0ec987abf0/data/playable-demos.json#L2049-L2056) |
 | 026 | [火星越野](https://deaglepc.github.io/ares-mars-ride/) | `deaglepc.github.io` | [@DeaglePc](https://x.com/DeaglePc/status/2131727399922381299) |
 | 027 | [轨道拉力赛](https://wildwake-rally.vercel.app/) | `wildwake-rally.vercel.app` | [@DefyEntropyV](https://x.com/DefyEntropyV/status/2100226359649820721) |
 | 028 | [引力绽放](https://gravitational-bloom.opencrepaldi01.chatgpt.site) | `gravitational-bloom.opencrepaldi01.chatgpt.site` | [@BuilderGuest](https://x.com/BuilderGuest/status/2095946502988288116) |
@@ -79,7 +83,7 @@
 
 先潜入海底。想看看水面上是什么天气，就去 Pelagic 等光线变化。
 
-| # | 进入作品 | 目标域名 | X |
+| # | 进入作品 | 目标域名 | 出处 |
 |---|---|---|---|
 | 031 | [深海探潜](https://games.tslop.org/slopwater/) | `games.tslop.org` | [@theo](https://x.com/theo/status/2131472985521607127) |
 | 032 | [黑潮大水槽](https://kuroshio-aquarium.midori-tatsuta.workers.dev/) | `kuroshio-aquarium.midori-tatsuta.workers.dev` | [@midori_tatsuta](https://x.com/midori_tatsuta/status/2131536175278305510) |
@@ -98,7 +102,7 @@
 
 从泳池到海边别墅，留意光线怎样落在瓷砖、玻璃和混凝土上。
 
-| # | 进入作品 | 目标域名 | X |
+| # | 进入作品 | 目标域名 | 出处 |
 |---|---|---|---|
 | 041 | [余晖 · 榆树泳池](https://afterlight-piscine-des-ormes.openai.chatgpt.site/) | `afterlight-piscine-des-ormes.openai.chatgpt.site` | [@Dimillian](https://x.com/Dimillian/status/2131676819099361417) |
 | 042 | [海岛别墅](https://sierra-villa-aidaros.aidarosstore.chatgpt.site/) | `sierra-villa-aidaros.aidarosstore.chatgpt.site` | [@aidarosgo3](https://x.com/aidarosgo3/status/2102624713965019266) |
@@ -117,7 +121,7 @@
 
 先在林下慢慢走。到了 Aerie，试试从树冠上方看森林。
 
-| # | 进入作品 | 目标域名 | X |
+| # | 进入作品 | 目标域名 | 出处 |
 |---|---|---|---|
 | 051 | [蕨谷](https://brackenmere-valley.leonl2.chatgpt.site/) | `brackenmere-valley.leonl2.chatgpt.site` | [@LexnLin](https://x.com/LexnLin/status/2106463734336307362) |
 | 052 | [温带森林](https://verdant-forest.lexn8.chatgpt.site/) | `verdant-forest.lexn8.chatgpt.site` | [X](https://x.com/i/status/2096367614805373200) |
@@ -136,7 +140,7 @@
 
 从自行车换到沙漠帆船，再从峡谷上空飞过。每次换乘，速度感都会变。
 
-| # | 进入作品 | 目标域名 | X |
+| # | 进入作品 | 目标域名 | 出处 |
 |---|---|---|---|
 | 061 | [逐风骑行](https://sunwind-cycling-h7k9.tokengremlin.chatgpt.site/) | `sunwind-cycling-h7k9.tokengremlin.chatgpt.site` | [@TokenGremlin](https://x.com/TokenGremlin/status/2131553197080576035) |
 | 062 | [沙海扬帆](https://desert-crossing.tylerryu.chatgpt.site/) | `desert-crossing.tylerryu.chatgpt.site` | [@PixiJS](https://x.com/PixiJS/status/2103552783773524151) |
@@ -146,7 +150,7 @@
 | 066 | [霓虹峡谷](https://canyonoverdrive.ai-created.com/) | `canyonoverdrive.ai-created.com` | [@AIandDesign](https://x.com/AIandDesign/status/2105465838946140499) |
 | 067 | [风暴竞速](https://storm-race.vercel.app) | `storm-race.vercel.app` | [@BubuStd](https://x.com/BubuStd/status/2096587056755638553) |
 | 068 | [雪山公路](https://starknightt.github.io/jeep-pass/) | `starknightt.github.io` | [@prasenx](https://x.com/prasenx/status/2131745326801498354) |
-| 069 | [热带水上赛道](https://tidal-rush-paradise-gp.skirano.chatgpt.site) | `tidal-rush-paradise-gp.skirano.chatgpt.site` | [@alexgetmancom](https://x.com/alexgetmancom/status/2095598460921614825) |
+| 069 | [热带海湾卡丁车](https://tidal-rush-paradise-gp.skirano.chatgpt.site) | `tidal-rush-paradise-gp.skirano.chatgpt.site` | [@alexgetmancom](https://x.com/alexgetmancom/status/2095598460921614825) |
 | 070 | [逐晴 GT](https://sunbreak-gt.vercel.app/) | `sunbreak-gt.vercel.app` | [@0xTanlang](https://x.com/0xTanlang/status/2131751172973400122) |
 
 <a name="route-8"></a>
@@ -155,7 +159,7 @@
 
 这条路线有战争、惊悚和恐怖场景。想绕开它，可以直接去下一条路线。
 
-| # | 进入作品 | 目标域名 | X |
+| # | 进入作品 | 目标域名 | 出处 |
 |---|---|---|---|
 | 071 | [黑雨 · 战火中的街区](https://blackrain-last-district-7gz.tokengremlin.chatgpt.site) | `blackrain-last-district-7gz.tokengremlin.chatgpt.site` | [@TokenGremlin](https://x.com/TokenGremlin/status/2131546330287784256) |
 | 072 | [淹没的哥特大教堂](https://vespers-requiem.tokengremlin.chatgpt.site/) | `vespers-requiem.tokengremlin.chatgpt.site` | [@TokenGremlin](https://x.com/TokenGremlin/status/2131539183445446770) |
@@ -174,7 +178,7 @@
 
 把一座想象中的城和真实海岸放在一起看。先找水路，再找天际线。
 
-| # | 进入作品 | 目标域名 | X |
+| # | 进入作品 | 目标域名 | 出处 |
 |---|---|---|---|
 | 081 | [看不见的城市](https://p.migdal.pl/invisible-cities-astra/) | `p.migdal.pl` | [@pmigdal](https://x.com/pmigdal/status/2107065365281001832) |
 | 082 | [泛舟亚特兰蒂斯](https://poseidia.vercel.app/) | `poseidia.vercel.app` | [@DannyLimanseta](https://x.com/DannyLimanseta/status/2103169095034400772) |
@@ -193,7 +197,7 @@
 
 沿着音乐骑进黎明，转动青铜齿轮，再让同一座雕塑投出不同的影子。
 
-| # | 进入作品 | 目标域名 | X |
+| # | 进入作品 | 目标域名 | 出处 |
 |---|---|---|---|
 | 091 | [梦境之径](https://the-road-dreams.x2026283037.chatgpt.site) | `the-road-dreams.x2026283037.chatgpt.site` | [X](https://x.com/i/status/2096313256264765440) |
 | 092 | [无限庭院](https://infinite-garden.yelin8130.chatgpt.site/) | `infinite-garden.yelin8130.chatgpt.site` | [X](https://x.com/i/status/2096317379034935342) |

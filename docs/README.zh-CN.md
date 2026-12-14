@@ -10,7 +10,11 @@
 
 我们建了星夜图书馆，把这些世界连在一起。推开一扇窗，用望远镜选一颗星，或者随手翻开一本书。下一站会是哪儿？
 
-[**进入图书馆**](https://thestarlibrary.com/#zh/hall) · [搜索 100 个世界](https://thestarlibrary.com/#zh/hall/index/table) · [**让 Agent 使用 connect-worlds 技能**](#prompt-zh)
+<!-- catalog-counts -->
+**全馆 226 个项目，其中 102 款游戏**
+<!-- /catalog-counts -->
+
+[**进入图书馆**](https://thestarlibrary.com/#zh/hall) · [浏览完整图录](https://thestarlibrary.com/#zh/hall/index/table) · [只看游戏](https://thestarlibrary.com/#zh/hall/index/table/game) · [**让 Agent 使用 connect-worlds 技能**](#prompt-zh)
 
 https://github.com/user-attachments/assets/16f026f5-9523-46b0-a399-ce285db60dd5
 
@@ -69,7 +73,7 @@ https://github.com/user-attachments/assets/16f026f5-9523-46b0-a399-ce285db60dd5
 
 打开[世界总表](https://thestarlibrary.com/#zh/hall/index/table)，搜「日本」。你可能本来想坐一趟东京地铁，最后却在庭院里看起了锦鲤。
 
-[![搜索「日本」找到东京高圆寺站、东京地下铁和日式庭院锦鲤池](../media/index-zh.png)](https://thestarlibrary.com/#zh/hall/index/table)
+[![在图录中搜索「日本」找到五个作品](../media/index-zh.png)](https://thestarlibrary.com/#zh/hall/index/table)
 
 可以搜名称、关键词、编号、域名或 X 账号，也可以按主题筛选、收藏作品或[下载完整 CSV 总表](../catalog/worlds.csv)。进入独立网站后，用浏览器后退就能回来。想保留当前书页，可以选「新标签页」。
 

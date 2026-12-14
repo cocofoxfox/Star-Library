@@ -4,6 +4,7 @@ Run with Python 3.10+, Playwright and installed browser engines.
 python -B verify.py --full chromium firefox webkit
 """
 import argparse
+import csv
 import re
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -16,6 +17,11 @@ from playwright.sync_api import expect, sync_playwright
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 FILE = (HERE / 'index.html').as_uri()
+with (ROOT / 'catalog/worlds.csv').open(encoding='utf-8-sig', newline='') as f:
+    ROWS = list(csv.DictReader(f))
+TOTAL = len(ROWS)
+GAME_COUNT = sum(row['kind'] == 'game' for row in ROWS)
+LAST_ID = str(max(int(row['id']) for row in ROWS)-1)
 MAX_WAIT = 5200
 TYPES = {'.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html; charset=utf-8',
          '.webp': 'image/webp', '.svg': 'image/svg+xml', '.csv': 'text/csv; charset=utf-8'}
@@ -95,12 +101,14 @@ def volume(page, n, lang=None):
     }""")
     lang = lang or ('en' if info[-1] == 'en' else 'zh')
     book = ITEMS[n]
-    assert info[:4] == [book[lang], book['url'], book['x'], f'{n + 1:03}'], (n, info)
+    assert info[:4] == [book[lang], book['url'], book['x'] or book['source'], f'{n + 1:03}'], (n, info)
     assert page.locator('#newTab').evaluate('a=>[a.getAttribute("href"),a.target,a.referrerPolicy]') == [
         book['url'], '_blank', 'no-referrer']
     assert (f'strip-{n // 10 + 1}.webp' in info[4] or 'blob:' in info[4]) and info[5] == 'no-referrer'
     assert set(info[6].split()) >= {'noreferrer', 'noopener'}
-    assert page.locator('.warning').count() == int(70 <= n < 80 or n in (2, 65))
+    key = 'notice_zh' if lang == 'zh' else 'notice'
+    note = next(row[key] for row in ROWS if int(row['id']) == n + 1)
+    assert page.locator('.warning').all_text_contents() == ([note] if note else [])
 
 
 def close(page):
@@ -119,12 +127,15 @@ def metadata(browser, url):
         for lang, name in [('en', 'README.md'), ('zh', 'README.zh-CN.md')]:
             md = (HERE / name).read_text(encoding='utf-8')
             rows = [line for line in md.splitlines() if re.match(r'^\| \d{3} \|', line)]
-            assert len(rows) == len(books) == len({v['url'] for v in books}) == len({v['x'] for v in books}) == 100
+            assert len(rows) == len(books) == len({v['url'] for v in books}) == len({v['x'] or v['source'] for v in books}) == 100
             for i, (v, row) in enumerate(zip(books, rows), 1):
-                assert row.startswith(f'| {i:03} |') and row.endswith(f"]({v['x']}) |")
-                assert re.findall(r'\]\(([^)]+)\)', row) == [v['url'], v['x']], (i, row)
+                credit = v['x'] or v['source']
+                assert row.startswith(f'| {i:03} |') and row.endswith(f"]({credit}) |")
+                assert re.findall(r'\]\(([^)]+)\)', row) == [v['url'], credit], (i, row)
                 assert f"[{v[lang]}]" in row and urlsplit(v['url']).hostname in row
-                assert v['url'].startswith('https://') and v['x'].startswith('https://x.com/')
+                assert v['url'].startswith('https://') and credit.startswith('https://')
+                if v['x']:
+                    assert v['x'].startswith('https://x.com/')
                 assert len(v['guide']) == 2 and all(v['guide'])
         images = [f.name for f in (HERE / 'art').glob('*.webp')]
         assert len(images) == 16
@@ -193,7 +204,9 @@ def tour(browser, url, full):
         get('[data-go="lens"]').click()
         expect(get('.star[data-id="22"]')).to_have_attribute('aria-pressed', 'true')
         get('#whichRoute').click()
-        expect(get('.card')).to_have_count(10)
+        in_sky = sum(row['theme'] == 'space' for row in ROWS)
+        expect(get('#total')).to_have_text(f'{in_sky} / {TOTAL}')
+        expect(get('.card')).to_have_count(min(24, in_sky))
         get('#catClose').click()
         room(p, 'lens')
         get('#logo').click()
@@ -211,7 +224,10 @@ def all_books(browser, url, full):
                 if mode == 'card':
                     expect(p.locator('.card')).to_have_count(24)
                     p.locator('#category').select_option(str(g))
-                    expect(p.locator('.card')).to_have_count(10)
+                    theme = p.evaluate('i => STAR_LIBRARY[i].code', g)
+                    count = sum(row['theme'] == theme for row in ROWS)
+                    expect(p.locator('#total')).to_have_text(f'{count} / {TOTAL}')
+                    expect(p.locator('.card')).to_have_count(min(24, count))
                 for vi in range(10) if full else [0, 4, 9]:
                     n = g * 10 + vi
                     sel = f'.{mode}[data-id="{n}"]' if mode != 'card' else f'[data-open="{n}"]'
@@ -235,7 +251,10 @@ def index(browser, url):
         expect(get('#empty')).to_be_visible()
         get('#onlySaved').click()
         expect(get('.card')).to_have_count(24)
-        expect(get('#total')).to_have_text('100 / 100')
+        expect(get('#total')).to_have_text(f'{TOTAL} / {TOTAL}')
+        get('#category').select_option('-3')
+        expect(get('#total')).to_have_text(f'{GAME_COUNT} / {TOTAL}')
+        get('#category').select_option('-1')
         get('#query').fill('tokyo train')
         expect(get('[data-open="0"]')).to_be_visible()
         get('#query').fill('Koenji')
@@ -249,7 +268,7 @@ def index(browser, url):
         expect(get('[data-open="99"]')).to_be_visible()
         expect(get('.filter #sortBy')).to_be_visible()
         get('#sortBy').click()
-        expect(get('[data-open]').first).to_have_attribute('data-open', '99')
+        expect(get('[data-open]').first).to_have_attribute('data-open', LAST_ID)
         get('#sortBy').click()
         get('#viewMode').click()
         for query in ['011', '苏园林', 'skynet2000.github.io', '@skynet_tiantian', 'Shuiyue']:
@@ -432,11 +451,12 @@ def compact_catalog(browser, url):
                     assert get(k).evaluate('e => e.scrollWidth <= e.clientWidth + 1'), (w, k)
                 for k in ['#viewMode', '#csvFile', '#sortBy', '#onlySaved', '#catClose', '#pageNext']:
                     r = get(k).bounding_box()
-                    assert min(r['width'], r['height']) >= 44 and r['x'] + r['width'] <= w, (w, k, r)
+                    # Firefox can return 43.99998474121094 for a 44 CSS pixel control.
+                    assert round(min(r['width'], r['height']), 3) >= 44 and r['x'] + r['width'] <= w, (w, k, r)
             get('#pageNext').tap()
             expect(get('#pageNo')).to_have_value('2')
             get('#sortBy').tap()
-            expect(get('[data-open]').first).to_have_attribute('data-open', '99')
+            expect(get('[data-open]').first).to_have_attribute('data-open', LAST_ID)
             get('#viewMode').tap()
             get('#category').select_option('1')
             get('#query').tap()
@@ -476,7 +496,7 @@ def check():
                 try:
                     print(name, browser.version, flush=True)
                     ITEMS = metadata(browser, url)
-                    print('  PASS 100 links, X sources, 16 image assets', flush=True)
+                    print('  PASS 100 shelf links, sources, 16 image assets', flush=True)
                     if args.portable:
                         offline = args.portable.resolve().as_uri()
                         tour(browser, offline, False)

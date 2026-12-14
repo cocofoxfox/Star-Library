@@ -4,9 +4,15 @@
 
 # 世界总表
 
-[打开 CSV](worlds.csv) · [浏览 100 本精选](../worlds/README.zh-CN.md) · [推荐一个世界](https://github.com/cocofoxfox/Star-Library/issues/new?template=suggest-world.zh-CN.md)
+<!-- catalog-counts -->
+**全馆 226 个项目，其中 102 款游戏**
+<!-- /catalog-counts -->
+
+[打开 CSV](worlds.csv) · [浏览书架精选](../worlds/README.zh-CN.md) · [推荐一个世界](https://github.com/cocofoxfox/Star-Library/issues/new?template=suggest-world.zh-CN.md)
 
 在星夜图书馆按 `/` 搜索。试试「苏州 雨」「东京 火车」、`@skynet_tiantian` 或 `#011`。多个词要同时匹配。点「总表」逐行查找，点编号旁的箭头调整顺序。可输入页码，按回车跳转。点右上角的下载图标可下载完整 CSV 总表。要备份书签，请到「收藏」中点「导出收藏」。
+
+选择「只看游戏」可以单独浏览游戏。打开书页，点「进入世界」前往原站。相关演示和出处见书页或完整总表。
 
 ## 推荐作品
 
@@ -32,6 +38,9 @@
 | `hint`, `hint_zh` | 开书时可读的一句话。 |
 | `slot` | 精选位置 1–100。每个主题十个位置。普通收录留空。 |
 | `notice`, `notice_zh` | 需要提前说明的内容，例如闪光。 |
+| `kind` | 分类，可选 `game`、`explore`、`science`、`art`、`music`、`make`、`story`。 |
+| `genre`, `device` | 游戏填写类型，其他留空。设备为 `web`、`desktop`、`touch` 或 `webgpu`。 |
+| `video`, `source` | 可选的演示视频与补充出处链接。 |
 
 主题按书架排列。新增作品如无合适主题可选 `other`。
 
@@ -43,6 +52,8 @@
 python -B catalog/build.py
 python -B catalog/build.py --check
 ```
+
+构建会根据总表自动更新中英文项目数和游戏数。运行 `python -B catalog/build.py --about` 可以预览仓库简介，简介需单独更新。
 
 `worlds/worlds.js` 只含精选数据和总数。首次进入图录或直达其他作品时才读取 `worlds/directory.js`。两者都从总表生成。每页最多展示 24 张封面或 50 行。离线单文件版内嵌全部数据。
 

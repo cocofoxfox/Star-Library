@@ -10,7 +10,11 @@ AI can now help anyone build extraordinary 3D worlds. What if you could wander f
 
 We built The Star Library to bring them together. Look through a window, point the telescope at a star, or open a book. You never know where you’ll land.
 
-[**Enter the library**](https://thestarlibrary.com/#en/hall) · [Search 100 worlds](https://thestarlibrary.com/#en/hall/index/table) · [**Use the connect-worlds skill**](#prompt-en)
+<!-- catalog-counts -->
+**226 worlds, including 102 games**
+<!-- /catalog-counts -->
+
+[**Enter the library**](https://thestarlibrary.com/#en/hall) · [Browse all worlds](https://thestarlibrary.com/#en/hall/index/table) · [Games only](https://thestarlibrary.com/#en/hall/index/table/game) · [**Use the connect-worlds skill**](#prompt-en)
 
 https://github.com/user-attachments/assets/0bb8cd84-f7f5-40e8-85cb-42ca0bdabb99
 
@@ -69,7 +73,7 @@ You choose where it leads. A return link is optional. To give visitors a way bac
 
 [Open the index](https://thestarlibrary.com/#en/hall/index/table) and search for `Japan`. You might come for the Tokyo subway and stay for the koi pond.
 
-[![Search results for Japan — Kōenji Station, Tokyo Subway Simulator and Koi Pond Garden](media/index-en.png)](https://thestarlibrary.com/#en/hall/index/table)
+[![The index shows five matches for Japan](media/index-en.png)](https://thestarlibrary.com/#en/hall/index/table)
 
 Search by title, keyword, ID, domain or X handle. Filter by theme, save worlds for later or [get the full CSV catalog](catalog/worlds.csv). On independent sites, use **Back** to return, or choose **New tab** before you leave.
 

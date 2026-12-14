@@ -9,7 +9,8 @@ from urllib.parse import urlsplit
 
 HERE = Path(__file__).resolve().parent
 LIBRARY = HERE.parent / 'worlds'
-FIELDS = 'id title title_zh url theme tags x hint hint_zh slot notice notice_zh'.split()
+FIELDS = 'id title title_zh url theme tags x hint hint_zh slot notice notice_zh kind genre device video source'.split()
+KINDS = ('game', 'art', 'story', 'music', 'science', 'explore', 'make')
 THEMES = [
     ('transit', '夜班车', 'Night transit'), ('gardens', '山水之间', 'Courtyards & mountains'),
     ('space', '飞出引力井', 'Beyond gravity'), ('ocean', '潜入深蓝', 'Into the blue'),
@@ -67,6 +68,15 @@ def load(source):
                     raise ValueError('A title and a known theme are required')
                 if r['x'] and not re.fullmatch(r'https://x[.]com/[a-zA-Z0-9_]{1,20}/status/[0-9]+', r['x']):
                     raise ValueError('Use the original public X post or leave x empty')
+                if r['kind'] not in KINDS or bool(r['genre']) != (r['kind'] == 'game'):
+                    raise ValueError('Use a valid category and specify a genre for games only')
+                if r['device'] not in ('desktop', 'web', 'touch', 'webgpu'):
+                    raise ValueError('Use a known device')
+                if r['genre'] and not re.fullmatch('[a-z][a-z0-9-]*', r['genre']):
+                    raise ValueError('Use a genre code')
+                for key in ('video', 'source'):
+                    if r[key]:
+                        validate_link(r[key])
                 if r['slot']:
                     slot = int(r['slot'])
                     if slot not in range(1, 101) or slot in slots:
@@ -93,6 +103,9 @@ def volume(r):
                 guide=[r['hint_zh'] or r['hint'], r['hint'] or r['hint_zh']], tags=r['tags'])
     if r['notice'] or r['notice_zh']:
         book['notice'] = [r['notice_zh'] or r['notice'], r['notice'] or r['notice_zh']]
+    for field in ('kind', 'genre', 'device', 'video', 'source'):
+        if r[field]:
+            book[field] = r[field]
     return book
 
 
@@ -132,6 +145,9 @@ def render_list(text, rows, lang):
         who = x.split('/')[3] if x else ''
         label = '@' + who if who and who != 'i' else 'X'
         credit = f'[{label}]({x})' if x else '—'
+        if not x and item.get('source'):
+            caption = '出处' if lang == 'zh' else 'Source'
+            credit = f"[{caption}]({item['source']})"
         return (f"| {item['id']+1:03} | [{title}]({url}) | " + chr(96) + urlsplit(url).hostname + chr(96) +
                 f" | {credit} |")
 
@@ -141,23 +157,79 @@ def render_list(text, rows, lang):
     return result
 
 
+def catalog_sizes(rows):
+    return len(rows), sum(r['kind'] == 'game' for r in rows)
+
+
+def about(rows):
+    total, games = catalog_sizes(rows)
+    return f'Explore {total} worlds, including {games} games. Connect your own world with an AI agent.'
+
+
+def render_counts(text, summary, path):
+    # Keep the Markdown on its own line so GitHub renders the emphasis.
+    start, end = '<!-- catalog-counts -->', '<!-- /catalog-counts -->'
+    if text.count(start) != 1 or text.count(end) != 1 or text.index(start) > text.index(end):
+        raise ValueError(f'Expected one catalog count block in {path}')
+    before, body = text.split(start)
+    return before + start + '\n**' + summary + '**\n' + end + body.split(end)[1]
+
+
+def render_home(text, prefix, total, games):
+    description = (f'Explore {total} worlds, including {games} games. '
+                   'Open a book, look through the telescope or search the full index.')
+    download = (f'<a lang="en" href="{prefix}catalog/worlds.csv">Download the catalog '
+                f'({total} worlds, {games} games) · CSV</a> · '
+                f'<a lang="zh" href="{prefix}catalog/worlds.csv">下载总表'
+                f'（{total} 个项目，其中 {games} 款游戏）· CSV</a>')
+
+    def update(pattern, replacement):
+        nonlocal text
+        text, count = re.subn(pattern, lambda m: replacement, text)
+        if count != 1:
+            raise ValueError(f'Expected one match in {prefix or "root"} page for {pattern}')
+
+    for field in ('name="description"', 'property="og:description"'):
+        update(f'<meta {field} content="[^"]*">', f'<meta {field} content="{description}">')
+    update(r'<!-- catalog-download -->.*?<!-- /catalog-download -->',
+           '<!-- catalog-download -->' + download + '<!-- /catalog-download -->')
+    return text
+
+
 def build(check=False):
     rows = load(HERE / 'worlds.csv')
     core, extra = compile_scripts(rows)
     files = {LIBRARY / 'worlds.js': core, LIBRARY / 'directory.js': extra}
-    for lang, name in [('en', 'README.md'), ('zh', 'README.zh-CN.md')]:
-        guide = LIBRARY / name
-        files[guide] = render_list(guide.read_text(encoding='utf8'), rows, lang)
+    root = HERE.parent
+    total, games = catalog_sizes(rows)
+    for lang, name, summary in [
+        ('en', 'README.md', f'{total} worlds, including {games} games'),
+        ('zh', 'README.zh-CN.md', f'全馆 {total} 个项目，其中 {games} 款游戏'),
+    ]:
+        home = root / 'docs' / name if lang == 'zh' else root / name
+        for path in (home, HERE / name, LIBRARY / name):
+            text = path.read_text(encoding='utf8')
+            if path.parent == LIBRARY:
+                text = render_list(text, rows, lang)
+            files[path] = render_counts(text, summary, path)
+    for path, prefix in [(root / 'index.html', ''), (LIBRARY / 'index.html', '../')]:
+        files[path] = render_home(path.read_text(encoding='utf8'), prefix, total, games)
     for file, data in files.items():
         if check:
             if not file.exists() or file.read_text(encoding='utf8') != data:
-                raise ValueError('Rebuild ' + file.name + ' with python catalog/build.py')
+                raise ValueError('Rebuild ' + str(file.relative_to(root)) + ' with python catalog/build.py')
         else:
             file.write_text(data, encoding='utf8', newline='\n')
-    print(f'{len(rows)} worlds, 100 featured, {len(rows)-100} additional entries')
+    print(f'{total} worlds, {games} games, {sum(bool(r["slot"]) for r in rows)} on the shelves')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--check', action='store_true', help='Validate without writing')
-    build(parser.parse_args().check)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--check', action='store_true', help='Validate without writing')
+    mode.add_argument('--about', action='store_true', help='Print the repository description without publishing')
+    args = parser.parse_args()
+    if args.about:
+        print(about(load(HERE / 'worlds.csv')))
+    else:
+        build(args.check)
